@@ -1,10 +1,13 @@
 .. keywords
    disperse, dispersant
 
-Disperse Response
-^^^^^^^^^^^^^^^^^^
 
 Dispersant chemicals are a way to treat big spills that have spread over a large area. Dispersants reduce the surface tension between oil and water and therefore contribute to the dispersion of the surface oil as small droplets in the water column. Dispersion occurs naturally but is greatly enhanced by the addition of dispersing chemicals.
+
+This response tool removes oil from the simulation as determined by the parameters entered here. It does not
+calculate the amount removed using a scientific dispersant algorithm, but uses the efficiency, percent sprayed and application duration to calculate an oil removal rate over that time. For example, if percent sprayed is set at 100% and efficiency is 50%, half of the oil present on the water surface at the start of the application duration will be removed through chemical dispersion. Currently, the model removes mass equally from all Lagrangian elements tagged as on the water surface (i.e., not from elements labeled as beached, and not from particles in a specific geographic region).
+
+
 
 * Enter a Name for the Dispersion Response. Use a short descriptive name.
 

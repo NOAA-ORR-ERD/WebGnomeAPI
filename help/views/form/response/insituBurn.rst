@@ -1,8 +1,6 @@
 .. keywords
    in-situ burn, response, cleanup, fire-boomed
 
-In-Situ Burn Response
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 In-situ burning is a cleanup technique which removes oil by burning it while it is still floating on the water.
 
