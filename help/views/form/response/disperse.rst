@@ -7,8 +7,5 @@ Dispersant chemicals are a way to treat big spills that have spread over a large
 This response tool removes oil from the simulation as determined by the parameters entered here. It does not
 calculate the amount removed using a scientific dispersant algorithm, but uses the **Dispersant Efficiency**, **Percent Sprayed** and application **Duration** to calculate an oil removal rate over that time. For example, if percent sprayed is set at 100% and efficiency is 50%, half of the oil present on the water surface at the **Time of Dispersant Application** will be removed through chemical dispersion over the duration specified.
 
-Currently, the model removes chemically dispersed mass equally from all Lagrangian elements tagged as on the water surface (i.e., not only from particles in a specific geographic region, and not from elements labeled as beached).
-
-
- Note that this removal process is independent from other weathering processes that remove oil from the surface (for instance, evaporation or dispersion). Therefore it is possible that the values specified here could result in a removal amount that is larger than available surface oil at some point during the dispersant duration -- in that case the amount removed will be reduced to the amount available at the time.
+Currently, the model removes chemically dispersed mass equally from all Lagrangian elements tagged as on the water surface (i.e., not only from particles in a specific geographic region, and not from elements labeled as beached). Note that this removal process is independent from other weathering processes that remove oil from the surface (for instance, evaporation or dispersion). Therefore it is possible that the values specified here could result in a removal amount that is larger than available surface oil at some point during the dispersant duration -- in that case the amount removed will be reduced to the amount available at the time.
 
