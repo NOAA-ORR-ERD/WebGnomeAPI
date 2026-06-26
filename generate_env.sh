@@ -21,7 +21,7 @@ cd .tempenv
 
 pixi init && pixi add python"=${PYTHON_VER}"
 
-pixi add --platform win-64 posix 
+# pixi add --platform win-64 posix
 # pixi add --platform osx-64 clang  ## !!!!!!!!!!!! Broken when trying to compile pygnome, can't find netcdf even though it's present.
 pixi add --platform linux-64 clang
 
