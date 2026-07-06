@@ -39,3 +39,6 @@ node_modules/
 /save_files
 /location_files/*/*/version.txt
 webgnome_api/webgnome_api.egg-info
+# pixi environments
+.pixi/*
+!.pixi/config.toml
