@@ -5,7 +5,7 @@
 authors = ["Chris Barker <Chris.Barker@noaa.gov>",
            "NOAA GNOME team <orr.gnome@noaa.gov>"]
 channels = ["https://prefix.dev/conda-forge"]
-name = "webgnomeapi"
+name = "webgnome_api"
 platforms = ["win-64", "linux-64", "osx-arm64", "osx-64"]
 
 [pypi-options]
@@ -108,7 +108,7 @@ setuptools = ">=80"
 setuptools-scm = ">=8"
 
 [feature.dev.pypi-dependencies]
-webgnome-api = { path = "./", editable = true }
+webgnome_api = { path = "./", editable = true }
 
 [feature.test.dependencies]
 pytest = "*"
@@ -135,31 +135,11 @@ run = {features = ["libgoods", "pygnome"]}
 # install_local_deps = {cmd = ""}
 redis = { cmd = """{% if "osx" in pixi.platform  %} redis-server --daemonize yes {% else %} echo "Not Starting redis -- it should be already running" {% endif %}"""}
 
+build_wheel = { cmd = "python -m build --skip-dependency-check ./", default-environment = "build"}
+
 install_webgnomeapi = {cmd = ""}
 install_libgoods = {cmd = "pip install --pre --no-index --no-deps --force-reinstall --find-links=./wheelhouse libgoods"}
 install_pygnome = {cmd = "pip install --pre --no-index --no-deps --force-reinstall --find-links=./wheelhouse gnome"}
 
 test = { cmd = "pytest", default-environment = "dev", depends-on = ["redis"] }
 
-# run_api { cmd ""}
-
-# Examples from Pixi Docs:
-
-# [tasks]
-# greet = { cmd = "echo Hello: running on: {{ pixi.platform }}!" }
-# # The arg `text`, converted to uppercase, will be printed.
-# task1 = { cmd = "echo {{ text | upper }}", args = ["text"] }
-# # If arg `text` contains 'hoi', it will be converted to lowercase. The result will be printed.
-# task2 = { cmd = "echo {{ text | lower if 'hoi' in text }}", args = [
-#   { arg = "text", default = "" },
-# ] }
-# # With `a` and `b` being strings, they will be appended and then printed.
-# task3 = { cmd = "echo {{ a + b }}", args = ["a", { arg = "b", default = "!" }] }
-# # If the string "win" is in arg `platform`, "windows" will be printed, otherwise "unix".
-# task4 = { cmd = """echo {% if "win" in platform  %}windows{% else %}unix{% endif %}""", args = [
-#   "platform",
-# ] }
-# # `names` will be split by whitespace and then every name will be printed separately
-# task5 = { cmd = "{% for name in names | split %} echo {{ name }};{% endfor %}", args = [
-#   "names",
-# ] }
