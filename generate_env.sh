@@ -54,7 +54,7 @@ pixi run build_wheel
 cp dist/libgoods*.whl ../wheelhouse/
 popd
 
-pushd cd pygnome/py_gnome
+pushd pygnome/py_gnome
 pixi run -e build313 build_wheel
 cp dist/gnome*.whl ../wheelhouse/
 popd
@@ -67,11 +67,11 @@ popd
 cp webgnomeapi/pixi.toml ./
 
 echo "Package and inject our build wheels"
-pixi exec pixi-pack -e run
+pixi exec pixi-pack -e run \
                     --create-executable \
                     --inject ./wheelhouse/libgoods*.whl \
                     --inject ./wheelhouse/gnome*.whl \
-                    --inject ./wheelhouse/webgnome_api*.whl) \
+                    --inject ./wheelhouse/webgnome_api*.whl \
                     pixi.toml
 
 # pixi exec pixi-pack --manifest-pack pixi.toml \
