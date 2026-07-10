@@ -35,9 +35,9 @@ else
 	GIT_TOKEN="${BUILD_KEY}"
 fi
 
-git clone https://${GIT_USER}:${GIT_TOKEN}@gitlab.orr.noaa.gov/gnome/pygnome.git -b $PYGNOME_VER --depth=1
-git clone https://${GIT_USER}:${GIT_TOKEN}@gitlab.orr.noaa.gov/gnome/libgoods.git -b $LIBGOODS_VER --depth=1
-git clone https://${GIT_USER}:${GIT_TOKEN}@gitlab.orr.noaa.gov/gnome/webgnomeapi.git -b $WEBGNOME_API_VER --depth=1
+git clone https://${GIT_USER}:${GIT_TOKEN}@gitlab.orr.noaa.gov/gnome/pygnome.git -b $PYGNOME_VER --depth=10
+git clone https://${GIT_USER}:${GIT_TOKEN}@gitlab.orr.noaa.gov/gnome/libgoods.git -b $LIBGOODS_VER --depth=10
+git clone https://${GIT_USER}:${GIT_TOKEN}@gitlab.orr.noaa.gov/gnome/webgnomeapi.git -b $WEBGNOME_API_VER --depth=10
 
 # awk '!/^#/ && NF' ./pygnome/py_gnome/conda_requirements.txt | while read -r requirement; do pixi add "$requirement"; done
 # awk '!/^#/ && NF' ./libgoods/conda_requirements.txt | while read -r requirement; do pixi add "$requirement"; done
@@ -48,23 +48,29 @@ git clone https://${GIT_USER}:${GIT_TOKEN}@gitlab.orr.noaa.gov/gnome/webgnomeapi
 rm -rf ./wheelhouse
 mkdir ./wheelhouse
 
+#NOTE: these could run in parallel -- is that worth trying to do?
+
 echo "Build the Wheels 🛞"
 pushd ./libgoods
+git fetch --tags
 pixi run build_wheel
 cp dist/libgoods*.whl ../wheelhouse/
 popd
 
 pushd pygnome/py_gnome
 pixi run -e build313 build_wheel
-cp dist/gnome*.whl ../wheelhouse/
+git fetch --tags
+cp dist/gnome*.whl ../../wheelhouse/
 popd
 
 pushd webgnomeapi
 pixi run build_wheel
+git fetch --tags
 cp dist/webgnome_api*whl ../wheelhouse
 popd
 
 cp webgnomeapi/pixi.toml ./
+cp webgnomeapi/pixi.lock ./
 
 echo "Package and inject our build wheels"
 pixi exec pixi-pack -e run \
