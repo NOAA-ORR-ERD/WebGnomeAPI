@@ -14,7 +14,7 @@ stages:
   - test
   - deploy
 
-build_pygnome_wheels:
+build_deps_wheels:
   stage: build-deps
   allow_failure: false
   image: $PIXI_IMAGE_NAME
@@ -29,6 +29,9 @@ build_pygnome_wheels:
     - pixi run -e build312 build_wheel
     - pixi run -e build313 build_wheel
 
+  artifacts:
+    paths:
+      - py_gnome/dist
 
 
 .build_template: &build_definition
