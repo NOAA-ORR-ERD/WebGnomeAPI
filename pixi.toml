@@ -100,24 +100,44 @@ zarr = "<3"
 awscli = "*"
 pynucos = ">=3.4.1,<4"
 
-# need redis server for Mac (could also do linux -- there is none for Windows)
-[target.osx-64.feature.redis.dependencies]
+[feature.build.dependencies]
+git = "*" # git may not be there on the CI -- needed for setuptools_scm
+pip = "*"
+python-build = "*"
+setuptools = ">=80"
+setuptools-scm = ">=8"
+
+[feature.dev.pypi-dependencies]
+webgnome-api = { path = "./", editable = true }
+
+[feature.test.dependencies]
+pytest = "*"
+webtest = ">=2.0,<3.0"
+testfixtures = "*"
+
+# # need redis server for Mac (could also do linux -- there is none for Windows)
+[feature.redis.target.osx-64.dependencies]
 redis-server = "*"
 
-[target.osx-arm64.feature.redis.dependencies]
-redis-server = "*"
+# [target.osx-arm64.feature.redis.dependencies]
+# redis-server = "*"
 
 [environments]
-run = {features = ["libgoods", "pygnome", "run"]}
+default = { features = ["libgoods", "pygnome", "test", "build", "redis", "dev"], solve-group = "default" }
+
+run = {features = ["libgoods", "pygnome"]}
 
 
 [tasks]
 # this starts redis on OS-X (it's provided by conda-forge)
 # I can't get it to not wait for it to complete -- even though "& is there"
 # install_gnome = { cmd = """cd ../"""}
-install_local_deps = {command = ""}
-
+# install_local_deps = {cmd = ""}
 redis = { cmd = """{% if "osx" in pixi.platform  %} redis-server --daemonize yes {% else %} echo "Not Starting redis -- it should be already running" {% endif %}"""}
+
+install_webgnomeapi = {cmd = ""}
+install_libgoods = {cmd = "pip install --pre --no-index --no-deps --force-reinstall --find-links=./wheelhouse libgoods"}
+install_pygnome = {cmd = "pip install --pre --no-index --no-deps --force-reinstall --find-links=./wheelhouse gnome"}
 
 test = { cmd = "pytest", default-environment = "dev", depends-on = ["redis"] }
 
