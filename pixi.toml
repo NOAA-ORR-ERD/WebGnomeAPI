@@ -1,4 +1,5 @@
 # this is set up to run webgnomeAPI
+# it should be usable both for development and deployment
 
 [workspace]
 authors = ["Chris Barker <Chris.Barker@noaa.gov>",
@@ -9,13 +10,34 @@ platforms = ["win-64", "linux-64", "osx-arm64", "osx-64"]
 
 [pypi-options]
 no-build-isolation = true
-# so it will look in local wheelhouse dir
-# which needs to have libgoods and pygnome in it
-find-links = [ { path = "./wheelhouse" } ]
 
+# this is what is needed to run webgnome API
+[dependencies] # these are what webgnomeapi needs itself.
+python="3.13.*" # pinned to one version for deployment
+setuptools = "<81"  #  need old version for Pyramid and pkg_resources
+pyramid = ">=2,<3"
+paste = "*"
+pastedeploy = ">=2.0"
+pyramid_log = "*"
+pyramid_session_redis = "*"
+cornice = ">=3.4"
+regex = "*"
+ujson = "*"
+docutils = "*"
+htmlmin = "*"
+jsmin = "*"
+waitress = "*"
+gevent = "*"
+python-socketio = "*"
+gevent-websocket = "*"
+redis-py = "=4.6.0"
+google-api-python-client = "*"
+google-auth = "*"
+google-auth-httplib2 = "*"
+google-auth-oauthlib = "*"
 
-[dependencies]
-python = "3.13.*"
+# we need this until we have conda packages for pygnome
+[feature.pygnome.dependencies]
 awesome-slugify = "*"
 colander = "<2"
 progressbar = "*"
@@ -58,63 +80,45 @@ ujson = "*"
 docutils = "*"
 htmlmin = "*"
 jsmin = "*"
-gitpython = "*"
-waitress = "*"
-pycparser = "*"
-gevent = "*"
-python-socketio = "*"
-gevent-websocket = "*"
-redis-py = "=4.6.0"
-google-api-python-client = "*"
-google-auth = "*"
-google-auth-httplib2 = "*"
-google-auth-oauthlib = "*"
 
-[feature.run.pypi-dependencies]
-gnome = "*"
-libgoods = "*"
-
-[feature.dev.dependencies]
-ipython = "*"
-pytest = "*"
-webtest = ">=2.0"
-testfixtures = "*"
-
-# needed to build pygnome
-cython="3.*"
-pip = "*"
-setuptools= ">=62,<81"
-gitpython = "*"
-python-build = "*"
-cmake = "*"
-ninja = "*"
-scikit-build-core = ">=0.9.9"
-
-[feature.dev.pypi-dependencies]
-# for dev, depends on the local source
-webgnome-api = { path = ".", editable = true }
+# we need this until we have conda packages for libgoods.
+[feature.libgoods.dependencies]
+python = ">=3.12,<3.15"
+xarray-subset-grid = ">=0.1.1"
+netCDF4 = "*"
+numpy = "*"
+requests = "*"
+shapely = "*"
+pandas = "*"
+siphon = "*"
+dask = "*"
+fiona = "*"
+cfgrib = "*"
+pyyaml = "*"
+s3fs = "*"
+zarr = "<3"
+awscli = "*"
+pynucos = ">=3.4.1,<4"
 
 # need redis server for Mac (could also do linux -- there is none for Windows)
-[target.osx-64.dependencies]
+[target.osx-64.feature.redis.dependencies]
 redis-server = "*"
 
-[target.osx-arm64.dependencies]
+[target.osx-arm64.feature.redis.dependencies]
 redis-server = "*"
-
 
 [environments]
-default = { features = ["dev"], solve-group = "default" }
-
-# default = { solve-group = "default" }
-dev = ["dev"]
-run = ["run"]
+run = {features = ["libgoods", "pygnome", "run"]}
 
 
 [tasks]
 # this starts redis on OS-X (it's provided by conda-forge)
 # I can't get it to not wait for it to complete -- even though "& is there"
 # install_gnome = { cmd = """cd ../"""}
+install_local_deps = {command = ""}
+
 redis = { cmd = """{% if "osx" in pixi.platform  %} redis-server --daemonize yes {% else %} echo "Not Starting redis -- it should be already running" {% endif %}"""}
+
 test = { cmd = "pytest", default-environment = "dev", depends-on = ["redis"] }
 
 # run_api { cmd ""}
