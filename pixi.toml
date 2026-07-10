@@ -35,6 +35,7 @@ google-api-python-client = "*"
 google-auth = "*"
 google-auth-httplib2 = "*"
 google-auth-oauthlib = "*"
+pip = '*'
 
 # we need this until we have conda packages for pygnome
 [feature.pygnome.dependencies]
