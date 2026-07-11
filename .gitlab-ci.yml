@@ -24,8 +24,8 @@ build_deps_wheels:
     - apt-get install git g++ make libxext-dev libsm-dev libxrender-dev -y
 
   script:
-    - echo "PYGNOMEVER IS- $PYGNOME_VER"
-    - git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.orr.noaa.gov/gnome/pygnome.git -b ${PYGNOME_VER} --depth=10
+    # main should be replaced with PYGNOME_VER variable!
+    - git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.orr.noaa.gov/gnome/pygnome.git -b main --depth=10
     - cd pygnome/py_gnome
     - pixi run -e build312 build_wheel
     - pixi run -e build313 build_wheel
