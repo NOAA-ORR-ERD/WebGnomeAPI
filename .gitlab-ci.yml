@@ -4,8 +4,6 @@ variables:
   PYGNOME_VER: main
   LIBGOODS_VER: main
   PYGNOME_PROJECT_ID: '7'
-
-variables:
   PIXI_IMAGE_NAME: 'registry.orr.noaa.gov/erd/environments/ubuntu-pixi:latest'
 
 stages:
@@ -26,7 +24,7 @@ build_deps_wheels:
   script:
     - mkdir -p wheelhouse
     # main should be replaced with PYGNOME_VER variable!
-    - git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.orr.noaa.gov/gnome/pygnome.git -b main --depth=10
+    - git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.orr.noaa.gov/gnome/pygnome.git -b ${PYGNOME_VER} --depth=10
     - pushd pygnome/py_gnome
     - pixi run -e build312 build_wheel
     - pixi run -e build313 build_wheel
@@ -34,7 +32,7 @@ build_deps_wheels:
     - popd
 
     # main should be replaced with LIBGOODS_VER variable!
-    - git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.orr.noaa.gov/gnome/libgoods.git -b main --depth=10
+    - git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.orr.noaa.gov/gnome/libgoods.git -b ${LIBGOODS_VER} --depth=10
     - pushd libgoods
     - pixi run build_wheel
     - cp dist/libgoods*.whl ../wheelhouse
