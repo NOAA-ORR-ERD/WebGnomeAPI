@@ -25,13 +25,13 @@ build_deps_wheels:
 
   script:
     # main should be replaced with PYGNOME_VER variable!
-    - git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.orr.noaa.gov/gnome/pygnome.git -b main --depth=10
+    - git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.orr.noaa.gov/gnome/pygnome.git -b $PYGNOME_VER --depth=10
     - cd pygnome/py_gnome
     - pixi run -e build312 build_wheel
     - pixi run -e build313 build_wheel
 
     # main should be replaced with LIBGOODS_VER variable!
-    - git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.orr.noaa.gov/libgoods.git -b main --depth=10
+    - git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.orr.noaa.gov/gnome/libgoods.git -b $LIBGOODS_VER --depth=10
     - cd libgoods
     - pixi run build_wheel
 
