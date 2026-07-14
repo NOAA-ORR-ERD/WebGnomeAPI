@@ -128,19 +128,29 @@ default = { features = ["libgoods", "pygnome", "test", "build", "redis", "dev"],
 
 run = {features = ["libgoods", "pygnome"]}
 
+test = {features = ["libgoods", "pygnome", "test"]}
+
 
 [tasks]
 # this starts redis on OS-X (it's provided by conda-forge)
 # I can't get it to not wait for it to complete -- even though "& is there"
 # install_gnome = { cmd = """cd ../"""}
 # install_local_deps = {cmd = ""}
-redis = { cmd = """{% if "osx" in pixi.platform  %} redis-server --daemonize yes {% else %} echo "Not Starting redis -- it should be already running" {% endif %}"""}
+
+# need redis running for tests
+# redis = { cmd = """{% if "osx" in pixi.platform  %} redis-server --daemonize yes {% else %} echo "Not Starting redis -- it should be already running" {% endif %}"""}
 
 build_wheel = { cmd = "python -m build --skip-dependency-check ./", default-environment = "build"}
 
-install_webgnomeapi = {cmd = ""}
-install_libgoods = {cmd = "pip install --pre --no-index --no-deps --force-reinstall --find-links=./wheelhouse libgoods"}
-install_pygnome = {cmd = "pip install --pre --no-index --no-deps --force-reinstall --find-links=./wheelhouse gnome"}
+install = { cmd = "pip install --root-user-action=ignore --force-reinstall --no-index --find-links=./dist/  webgnome_api", depends-on = ["build_wheel"]}
 
-test = { cmd = "pytest", default-environment = "dev", depends-on = ["redis"] }
+# install just the wheel, assuming it's built
+install_wheel = { cmd = "pip install --root-user-action=ignore --force-reinstall --no-index --find-links=./dist/  webgnome_api"}
+
+
+install_libgoods = {cmd = "pip install --pre --no-index --no-deps --force-reinstall --find-links=../wheelhouse libgoods"}
+install_pygnome = {cmd = "pip install --pre --no-index --no-deps --force-reinstall --find-links=../wheelhouse gnome"}
+
+# NOTE: redis server needs to be running for tests to work
+test = { cmd = "pytest webgnome_api/tests/", depends-on = ["install_wheel", "install_libgoods", "install_pygnome"], default-environment="test" }
 
