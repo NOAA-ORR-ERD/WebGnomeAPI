@@ -53,6 +53,7 @@ Test Source:
   #   - apt-get install git g++ make libxext-dev libsm-dev libxrender-dev -y
 
   script:
+    - pixi run build_wheel
     - pixi run test
 
   artifacts:
