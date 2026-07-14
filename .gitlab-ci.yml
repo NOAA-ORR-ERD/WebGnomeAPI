@@ -8,6 +8,7 @@ variables:
 
 stages:
   - build-deps
+  - test-source
   - build
   - test
   - deploy
@@ -37,6 +38,22 @@ build_deps_wheels:
     - pixi run build_wheel
     - cp dist/libgoods*.whl ../wheelhouse
     - popd
+
+  artifacts:
+    paths:
+      - ./wheelhouse
+
+Test Source:
+  stage: test-source
+  allow_failure: false
+  image: $PIXI_IMAGE_NAME
+  # before_script:
+  #   - apt-get update
+  #   - apt-get upgrade -y
+  #   - apt-get install git g++ make libxext-dev libsm-dev libxrender-dev -y
+
+  script:
+    - pixi run test
 
   artifacts:
     paths:
