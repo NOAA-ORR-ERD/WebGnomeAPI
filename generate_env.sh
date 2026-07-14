@@ -5,7 +5,7 @@ set -e
 PYTHON_VER=${PYTHON_VER:-3.13}
 PYGNOME_VER=${PYGNOME_VER:-main}
 LIBGOODS_VER=${LIBGOODS_VER:-main}
-WEBGNOME_API_VER=${WEBGNOME_API_VER:-main}
+WEBGNOME_API_VER=${WEBGNOME_API_VER:-pixi-config}
 
 set -x
 
@@ -19,11 +19,11 @@ fi
 mkdir .tempenv
 cd .tempenv
 
-pixi init && pixi add python"=${PYTHON_VER}"
+# pixi init && pixi add python"=${PYTHON_VER}"
 
 # pixi add --platform win-64 posix
-# pixi add --platform osx-64 clang  ## !!!!!!!!!!!! Broken when trying to compile pygnome, can't find netcdf even though it's present.
-pixi add --platform linux-64 clang
+# # pixi add --platform osx-64 clang  ## !!!!!!!!!!!! Broken when trying to compile pygnome, can't find netcdf even though it's present.
+# pixi add --platform linux-64 clang
 
 echo "Cloning repositories..."
 
@@ -35,34 +35,53 @@ else
 	GIT_TOKEN="${BUILD_KEY}"
 fi
 
-# pygnome not using setuptools_scm -- but it will soon
-# have to make sure version works.
-git clone https://${GIT_USER}:${GIT_TOKEN}@gitlab.orr.noaa.gov/gnome/pygnome.git -b $PYGNOME_VER --depth=1
-pushd pygnome && git fetch --tags && popd
+git clone https://${GIT_USER}:${GIT_TOKEN}@gitlab.orr.noaa.gov/gnome/pygnome.git -b $PYGNOME_VER --depth=10
+git clone https://${GIT_USER}:${GIT_TOKEN}@gitlab.orr.noaa.gov/gnome/libgoods.git -b $LIBGOODS_VER --depth=10
+git clone https://${GIT_USER}:${GIT_TOKEN}@gitlab.orr.noaa.gov/gnome/webgnomeapi.git -b $WEBGNOME_API_VER --depth=10
 
-# shallow clone of libgoods, 'cause their are huge files in the history
-# dev version may not work
-git clone https://${GIT_USER}:${GIT_TOKEN}@gitlab.orr.noaa.gov/gnome/libgoods.git -b $LIBGOODS_VER --depth=1
-pushd libgoods && git fetch --tags && popd
+# awk '!/^#/ && NF' ./pygnome/py_gnome/conda_requirements.txt | while read -r requirement; do pixi add "$requirement"; done
+# awk '!/^#/ && NF' ./libgoods/conda_requirements.txt | while read -r requirement; do pixi add "$requirement"; done
+# awk '!/^#/ && NF' ./webgnomeapi/conda_requirements.txt | while read -r requirement; do pixi add "$requirement"; done
 
-# getting full clone for the version info
-git clone https://${GIT_USER}:${GIT_TOKEN}@gitlab.orr.noaa.gov/gnome/webgnomeapi.git -b $WEBGNOME_API_VER
-# git clone https://${GIT_USER}:${GIT_TOKEN}@gitlab.orr.noaa.gov/gnome/webgnomeapi.git -b $WEBGNOME_API_VER --depth=1
-# pushd webgnomeapi && git fetch --tags && popd
+# pixi add --pypi build pip
 
-awk '!/^#/ && NF' ./pygnome/py_gnome/conda_requirements.txt | while read -r requirement; do pixi add "$requirement"; done
-awk '!/^#/ && NF' ./libgoods/conda_requirements.txt | while read -r requirement; do pixi add "$requirement"; done
-awk '!/^#/ && NF' ./webgnomeapi/conda_requirements.txt | while read -r requirement; do pixi add "$requirement"; done
+rm -rf ./wheelhouse
+mkdir ./wheelhouse
 
-# why are these being added from pypi? they are n conda-forge
-pixi add --pypi build pip
+#NOTE: these could run in parallel -- is that worth trying to do?
 
 echo "Build the Wheels 🛞"
-pixi run python -m build ./pygnome/py_gnome -o ./pygnome-dist
-pixi run python -m build ./libgoods -o ./libgoods-dist
-pixi run python -m build ./webgnomeapi -o ./webgnomeapi-dist
+pushd ./libgoods
+git fetch --tags
+pixi run build_wheel
+cp dist/libgoods*.whl ../wheelhouse/
+popd
+
+pushd pygnome/py_gnome
+pixi run -e build313 build_wheel
+git fetch --tags
+cp dist/gnome*.whl ../../wheelhouse/
+popd
+
+pushd webgnomeapi
+pixi run build_wheel
+git fetch --tags
+cp dist/webgnome_api*whl ../wheelhouse
+popd
+
+cp webgnomeapi/pixi.toml ./
+cp webgnomeapi/pixi.lock ./
 
 echo "Package and inject our build wheels"
-pixi exec pixi-pack --create-executable --inject $(pwd)/$(find ./pygnome-dist/*.whl) \
-				  --inject $(pwd)/$(find ./libgoods-dist/*.whl) \
-					--inject $(pwd)/$(find ./webgnomeapi-dist/*.whl)
+pixi exec pixi-pack -e run \
+                    --create-executable \
+                    --inject ./wheelhouse/libgoods*.whl \
+                    --inject ./wheelhouse/gnome*.whl \
+                    --inject ./wheelhouse/webgnome_api*.whl \
+                    pixi.toml
+
+# pixi exec pixi-pack --manifest-pack pixi.toml \
+#                     --create-executable \
+#                     --inject $(pwd)/$(find ./wheelhouse/libgoods*.whl) \
+# 				    --inject $(pwd)/$(find ./wheelhouse/gnome*.whl) \
+# 					--inject $(pwd)/$(find ./wheelhouse/webgnome_api*.whl)
