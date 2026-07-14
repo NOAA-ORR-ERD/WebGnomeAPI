@@ -4,10 +4,78 @@ WebGnomeAPI
 
 A web service that interfaces with py_gnome
 
-Installing / Running
-====================
+Installing
+==========
 
 webgnomeapi is a python package. To run it you need to install the dependencies, install the package, then run it:
+
+With pixi
+---------
+
+pixi is an environment management system that works great for projects like these
+
+https://pixi.prefix.dev/latest/
+
+
+We have provided a pixi configuration to make it easy. You will need to have pixi installed to use this method.
+
+For development work, the default pixi shell should provide everything you need::
+
+  pixi shell
+
+Tricky dependencies
+...................
+
+webgnomeAPI is essentially a wrapper around the PyGNOME package.
+
+PyGNOME is available on conda-forge, but for development work, you'll probably want the latest development version, rather than the version released on conda-forge.
+
+WebgnomeAPI also depends on the libgoods package, which is also under active development, and not (yet) available on conda-forge.
+
+Because of this, the pixi configuration has been set up to work with the development versions of these two key dependencies.
+
+To install the dev versions of these packages, you need to:
+
+* Clone the repo for each one outside the webgnomeapi dir from the internal NOAA Gitlab or Github.
+
+* Build wheels for each, and copy them into the webgnomeAPI "wheelhouse": ::
+
+    # libgoods
+    cd libgoods
+    pixi run build_wheel
+    cp dist/libgoods-0.1.dev526+g517a35223-py3-none-any.whl ../webgnomeapi/wheelhouse/
+    cd ..
+
+    (replace the version string with the one you want)
+
+    # pygnome
+    cd pygnome/py_gnome
+    pixi run -e build313 build_wheel
+    cp dist/gnome-1.1.25.dev1-cp313-cp313-macosx_10_13_x86_64.whl ../../webgnomeapi/wheelhouse/
+    cd ../..
+
+* Install the wheels into the environment for webgnomeapi: ::
+
+    pixi shell
+    pip install
+    pip install wheelhouse/libgoods-0.1.dev526+g517a35223-py3-none-any.whl
+    pip install wheelhouse/gnome-1.1.25.dev1-cp313-cp313-macosx_10_13_x86_64.whl
+
+  Or with pixi: ::
+
+    pixi run install_libgoods
+    pixi run install_pygnome
+
+* Install the webgnomeapi: ::
+
+    pip install -e ./
+
+
+
+
+
+
+
 
 Dependencies
 ------------
