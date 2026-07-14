@@ -151,6 +151,7 @@ install_wheel = { cmd = "pip install --root-user-action=ignore --force-reinstall
 install_libgoods = {cmd = "pip install --pre --no-index --no-deps --force-reinstall --find-links=../wheelhouse libgoods"}
 install_pygnome = {cmd = "pip install --pre --no-index --no-deps --force-reinstall --find-links=../wheelhouse gnome"}
 
+compile_locations = {cmd = "python location_files/compile_locations.py"}
 # NOTE: redis server needs to be running for tests to work
-test = { cmd = "pytest webgnome_api/tests/", depends-on = ["install_wheel", "install_libgoods", "install_pygnome"], default-environment="test" }
+test = { cmd = "pytest webgnome_api/tests/", depends-on = ["install_wheel", "install_libgoods", "install_pygnome", "compile_locations"], default-environment="test" }
 
