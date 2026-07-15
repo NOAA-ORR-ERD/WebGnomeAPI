@@ -55,7 +55,8 @@ Test Source:
   script:
     - echo "this is what's in the wheelhouse"
     - ls ./wheelhouse
-
+    - ls
+    - cd webgnome_api
     - pixi run build_wheel
     - pixi run test
 
