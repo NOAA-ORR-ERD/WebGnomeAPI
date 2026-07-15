@@ -5,6 +5,7 @@ variables:
   LIBGOODS_VER: main
   PYGNOME_PROJECT_ID: '7'
   PIXI_IMAGE_NAME: 'registry.orr.noaa.gov/erd/environments/ubuntu-pixi:latest'
+  GIT_DEPTH: "0"
 
 stages:
   - build-deps

@@ -1,1 +1,15 @@
-graft location_files
+# Exclude entire directories
+prune .github
+prune .gitlab
+prune config_files
+prune models
+
+# Exclude specific development/CI files
+exclude .gitlab-ci.yml*
+exclude .dockerignore
+exclude .gitignore
+exclude docker-compose.yml
+exclude dockerfile*
+exclude generate_env.sh
+exclude mono-config-client-*.json
+exclude pixi.lock
