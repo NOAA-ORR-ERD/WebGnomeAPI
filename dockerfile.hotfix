@@ -1,0 +1,4 @@
+FROM registry.orr.noaa.gov/gnome/webgnomeapi:v1.1.8-c-v1.1.6-p-v1.1.24-l-v2.2.4
+
+RUN mkdir /webgnomeclient/goods/
+COPY ./goods.html /webgnomeclient/goods/index.html
