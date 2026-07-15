@@ -55,7 +55,7 @@ Test Source:
       artifacts: true
   before_script:
     - apt-get install -y redis
-    - redis-server
+    - redis-server --daemonize yes
 
   script:
     - echo "this is what's in the wheelhouse"
