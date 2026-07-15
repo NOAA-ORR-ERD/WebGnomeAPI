@@ -56,7 +56,7 @@ Test Source:
     - echo "this is what's in the wheelhouse"
     - ls ./wheelhouse
     - pixi run build_wheel
-    - pixi run test
+    - pixi run -e test test
     - cp dist/webgnome_api*.whl ./wheelhouse
 
   artifacts:
