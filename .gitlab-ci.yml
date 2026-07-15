@@ -23,6 +23,7 @@ build_deps_wheels:
     - apt-get install git g++ make libxext-dev libsm-dev libxrender-dev -y
 
   script:
+    - cd ../
     - mkdir -p wheelhouse
     - git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.orr.noaa.gov/gnome/pygnome.git -b ${PYGNOME_VER} --depth=10
     - pushd pygnome/py_gnome
@@ -43,7 +44,7 @@ build_deps_wheels:
 
   artifacts:
     paths:
-      - ./wheelhouse
+      - ../wheelhouse
 
 Test Source:
   stage: test-source
@@ -54,15 +55,14 @@ Test Source:
       artifacts: true
   script:
     - echo "this is what's in the wheelhouse"
-    - ls ./wheelhouse
-    - ls
-    - cd webgnome_api
+    - ls ../wheelhouse
     - pixi run build_wheel
     - pixi run test
+    - cp dist/webgnome_api*.whl ../wheelhouse
 
   artifacts:
     paths:
-      - ./wheelhouse
+      - ../wheelhouse
 
 
 .build_template: &build_definition
