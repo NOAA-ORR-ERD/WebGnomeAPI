@@ -52,6 +52,10 @@ Test Source:
   needs:
     - job: build_deps_wheels
       artifacts: true
+  before_script:
+    - apt-get install -y redis
+    - redis-server
+
   script:
     - echo "this is what's in the wheelhouse"
     - ls ./wheelhouse
