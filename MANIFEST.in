@@ -3,6 +3,7 @@ prune .github
 prune .gitlab
 prune config_files
 prune models
+prune wheelhouse
 
 # Exclude specific development/CI files
 exclude .gitlab-ci.yml*
