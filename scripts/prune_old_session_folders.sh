@@ -6,7 +6,7 @@
 echo "Begin pruning the webgnomeapi session folders..."
 
 days=14  # number of days since the file/folder was modified
-base_folder=models/session
+base_folder=../models/session
 
 num_folders=$(find $base_folder -maxdepth 1 -type d -mtime +$days |wc -l)
 
