@@ -11,7 +11,7 @@ ARG BUILD_KEY=
 ARG CI_JOB_TOKEN=
 ARG PYTHON_VER=3.13
 ARG PYGNOME_VER=main
-ARG LIBGOODS_VER=develop
+ARG LIBGOODS_VER=main
 ARG WEBGNOME_API_VER=main
 
 ENV BUILD_KEY=${BUILD_KEY}
@@ -59,7 +59,7 @@ RUN mkdir -p /webgnomeclient/doc/
 COPY --from=registry.orr.noaa.gov/gnome/pygnome/docs /usr/share/nginx/html /webgnomeclient/doc/pygnome
 COPY --from=0 /py_gnome_testdata /webgnomeclient/py_gnome_testdata/
 
-RUN mkdir /webgnomeapi/goods
+RUN mkdir /webgnomeclient/goods
 COPY ./goods.html /webgnomeclient/goods/index.html
 
 RUN apt-get update && \
