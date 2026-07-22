@@ -5,72 +5,15 @@ variables:
   LIBGOODS_VER: main
   PYGNOME_PROJECT_ID: '7'
   PIXI_IMAGE_NAME: 'registry.orr.noaa.gov/erd/environments/ubuntu-pixi:latest'
-  GIT_DEPTH: "0"
+  GIT_DEPTH: '0'
 
 stages:
-  - build-deps
-  - test-source
-  - build
-  - test
-  - deploy
-
-build_deps_wheels:
-  stage: build-deps
-  allow_failure: false
-  image: $PIXI_IMAGE_NAME
-  before_script:
-    - apt-get update
-    - apt-get upgrade -y
-    - apt-get install git g++ make libxext-dev libsm-dev libxrender-dev -y
-
-  script:
-    - mkdir -p wheelhouse
-    - git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.orr.noaa.gov/gnome/pygnome.git -b ${PYGNOME_VER} --depth=10
-    - pushd pygnome/py_gnome
-    - pixi run -e build312 build_wheel
-    - pixi run -e build313 build_wheel
-    - cp dist/gnome*.whl ../../wheelhouse
-    - popd
-
-    # main should be replaced with LIBGOODS_VER variable!
-    - git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.orr.noaa.gov/gnome/libgoods.git -b ${LIBGOODS_VER} --depth=10
-    - pushd libgoods
-    - pixi run build_wheel
-    - cp dist/libgoods*.whl ../wheelhouse
-    - popd
-
-    - echo "this is what's in the wheelhouse"
-    - ls ./wheelhouse
-
-  artifacts:
-    paths:
-      - ./wheelhouse
-
-Test Source:
-  stage: test-source
-  allow_failure: false
-  image: $PIXI_IMAGE_NAME
-  needs:
-    - job: build_deps_wheels
-      artifacts: true
-  before_script:
-    - apt-get install -y redis
-    - redis-server --daemonize yes
-
-  script:
-    - echo "this is what's in the wheelhouse"
-    - ls ./wheelhouse
-    - pixi run build_wheel
-    - pixi run -e test test
-    - cp dist/webgnome_api*.whl ./wheelhouse
-
-  artifacts:
-    paths:
-      - ./wheelhouse
-
+  - Build
+  - Test
+  - Deploy
 
 .build_template: &build_definition
-  stage: build
+  stage: Build
   image: docker:dind
   services:
     - docker:dind
@@ -110,7 +53,7 @@ Test Source:
     - 'us-west-2'
 
 .deploy_template: &deploy_definition
-  stage: deploy
+  stage: Deploy
   image: docker:dind
   when: manual
   services:
@@ -179,32 +122,8 @@ Test Source:
       when: never
     - if: $CI_COMMIT_TAG # only run for tags
 
-Development Build Docker Image:
-  <<: *build_definition
-  <<: *dev_definition
-
-Production Build Docker Image:
-  <<: *build_definition
-  <<: *prod_definition
-
-Development Push to ECR and Update Fargate Service:
-  dependencies:
-    - Development Build Docker Image
-  <<: *deploy_definition
-  <<: *dev_definition
-
-Production Push to ECR and Update Fargate Service:
-  dependencies:
-    - Production Build Docker Image
-  <<: *deploy_definition
-  <<: *prod_definition
-
-Test Built image:
-  stage: test
-  image:
-    name: ${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHA}-c-${WEBGNOME_CLIENT_VER}-p-${PYGNOME_VER}-l-${LIBGOODS_VER}
-    entrypoint: ['']
-  allow_failure: true
+.test_image_template: &test_image_definition
+  stage: Test
   tags:
     - docker
   script:
@@ -215,5 +134,108 @@ Test Built image:
     - ln -s /location_files ./location_files
     - /env/bin/pip install pytest webtest>=2.0 testfixtures
     - /env/bin/pytest --pyargs webgnome_api
+
+Build Dependency Wheels:
+  stage: Build
+  allow_failure: false
+  image: $PIXI_IMAGE_NAME
+  before_script:
+    - apt-get update
+    - apt-get upgrade -y
+    - apt-get install git g++ make libxext-dev libsm-dev libxrender-dev -y
+
+  script:
+    - mkdir -p wheelhouse
+    - git clone
+      https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.orr.noaa.gov/gnome/pygnome.git
+      -b ${PYGNOME_VER} --depth=10
+    - pushd pygnome/py_gnome
+    - pixi run -e build312 build_wheel
+    - pixi run -e build313 build_wheel
+    - cp dist/gnome*.whl ../../wheelhouse
+    - popd
+
+    # main should be replaced with LIBGOODS_VER variable!
+    - git clone
+      https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.orr.noaa.gov/gnome/libgoods.git
+      -b ${LIBGOODS_VER} --depth=10
+    - pushd libgoods
+    - pixi run build_wheel
+    - cp dist/libgoods*.whl ../wheelhouse
+    - popd
+
+    - echo "this is what's in the wheelhouse"
+    - ls ./wheelhouse
+
+  artifacts:
+    paths:
+      - ./wheelhouse
+
+Build Dev Docker Image:
+  <<: *build_definition
   <<: *dev_definition
 
+Build Prod Docker Image:
+  <<: *build_definition
+  <<: *prod_definition
+
+Test Source:
+  stage: Test
+  allow_failure: false
+  image: $PIXI_IMAGE_NAME
+  needs:
+    - Build Dependency Wheels
+  before_script:
+    - apt-get install -y redis
+    - redis-server --daemonize yes
+
+  script:
+    - echo "this is what's in the wheelhouse"
+    - ls ./wheelhouse
+    - pixi run build_wheel
+    - pixi run -e test test
+    - cp dist/webgnome_api*.whl ./wheelhouse
+
+  artifacts:
+    paths:
+      - ./wheelhouse
+
+Test Dev Image:
+  image:
+    name: ${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHA}-c-${WEBGNOME_CLIENT_VER}-p-${PYGNOME_VER}-l-${LIBGOODS_VER}
+    entrypoint: ['']
+  needs:
+    - job: Build Dev Docker Image
+      artifacts: false
+  <<: *test_image_definition
+  <<: *dev_definition
+
+Test Prod image:
+  image:
+    name: ${CI_REGISTRY_IMAGE}:${CI_COMMIT_TAG}-c-${WEBGNOME_CLIENT_VER}-p-${PYGNOME_VER}-l-${LIBGOODS_VER}
+    entrypoint: ['']
+  needs:
+    - job: Build Prod Docker Image
+      artifacts: false
+  <<: *test_image_definition
+  <<: *prod_definition
+
+Push Dev to ECR and Update Fargate Service:
+  needs:
+    - Build Dev Docker Image
+  <<: *deploy_definition
+  <<: *dev_definition
+
+Push Prod to ECR and Update Fargate Service:
+  needs:
+    - Build Prod Docker Image
+  <<: *deploy_definition
+  <<: *prod_definition
+
+Push Prod to Dev ECR and Update Fargate services:
+  needs:
+    - Build Dev Docker Image
+  <<: *deploy_definition
+  <<: *dev_definition
+  variables:
+    IMAGE_NAME: ${CI_REGISTRY_IMAGE}:${CI_COMMIT_TAG}-c-${WEBGNOME_CLIENT_VER}-p-${PYGNOME_VER}-l-${LIBGOODS_VER}
