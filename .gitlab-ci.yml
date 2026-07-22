@@ -210,7 +210,7 @@ Test Dev Image:
   <<: *test_image_definition
   <<: *dev_definition
 
-Test Prod image:
+Test Prod Image:
   image:
     name: ${CI_REGISTRY_IMAGE}:${CI_COMMIT_TAG}-c-${WEBGNOME_CLIENT_VER}-p-${PYGNOME_VER}-l-${LIBGOODS_VER}
     entrypoint: ['']
@@ -223,18 +223,21 @@ Test Prod image:
 Push Dev to ECR and Update Fargate Service:
   needs:
     - Build Dev Docker Image
+    - Test Dev Image
   <<: *deploy_definition
   <<: *dev_definition
 
 Push Prod to ECR and Update Fargate Service:
   needs:
     - Build Prod Docker Image
+    - Test Prod Image
   <<: *deploy_definition
   <<: *prod_definition
 
 Push Prod to Dev ECR and Update Fargate services:
   needs:
-    - Build Dev Docker Image
+    - Build Prod Docker Image
+    - Test Prod Image
   <<: *deploy_definition
   <<: *dev_definition
   variables:
