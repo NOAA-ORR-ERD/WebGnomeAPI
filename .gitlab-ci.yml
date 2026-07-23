@@ -21,7 +21,7 @@ stages:
     - unset DOCKER_AUTH_CONFIG
     - if [ -z "$WEBGNOME_API_VER"]; then
       WEBGNOME_API_VER=${CI_COMMMIT_REF_NAME}; fi
-    - if [ -z "$WEBGNOME_CLIENT_VER"]; then WEBGNOME_CLIENT_VER="develop"; fi
+    - if [ -z "$WEBGNOME_CLIENT_VER"]; then WEBGNOME_CLIENT_VER="main"; fi
   script:
     - docker login -u ${CI_REGISTRY_USER} -p ${CI_REGISTRY_PASSWORD}
       ${CI_REGISTRY}
