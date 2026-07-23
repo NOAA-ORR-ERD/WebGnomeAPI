@@ -62,7 +62,7 @@ stages:
     - unset DOCKER_AUTH_CONFIG
     - if [ -z "$WEBGNOME_API_VER"]; then
       WEBGNOME_API_VER=${CI_COMMMIT_REF_NAME}; fi
-    - if [ -z "$WEBGNOME_CLIENT_VER"]; then WEBGNOME_CLIENT_VER="develop"; fi
+    - if [ -z "$WEBGNOME_CLIENT_VER"]; then WEBGNOME_CLIENT_VER="main"; fi
   script:
     - apk --update --no-cache add bash aws-cli
     # Pull image from GCR using GCR_IMAGE from previous job.
