@@ -1,5 +1,5 @@
 SHELL=/bin/bash
 PATH=/env/bin:/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 0 * * * * root cd /config_files && supervisorctl start aws_mirror_matrix >>/proc/1/fd/1 2>>/proc/1/fd/2
-0 0 */3 * * root bash /scripts/prune_old_sessions_folders.sh >>/proc/1/fd/1 2>>/proc/1/fd/2
+0 0 */3 * * root bash /scripts/prune_old_session_folders.sh >>/proc/1/fd/1 2>>/proc/1/fd/2
 0 0 */3 * * root bash /scripts/prune_old_tmp_files.sh >>/proc/1/fd/1 2>>/proc/1/fd/2
