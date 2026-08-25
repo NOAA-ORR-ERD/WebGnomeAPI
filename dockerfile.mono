@@ -34,7 +34,7 @@ RUN set -eu; \
         GIT_USER="build_key"; \
         GIT_TOKEN="${BUILD_KEY}"; \
     fi; \
-    git clone "https://${GIT_USER}:${GIT_TOKEN}@gitlab.orr.noaa.gov/gnome/data.git" -b master --depth=1 /py_gnome_testdata
+    git clone "https://${GIT_USER}:${GIT_TOKEN}@gitlab.orr.noaa.gov/gnome/data.git" -b master --depth=1 /py_gnome_testdata && rm -rf /py_gnome_testdata/.git
 
 FROM registry.orr.noaa.gov/gnome/webgnomeclient:${WEBGNOME_CLIENT_VER} AS client_dev
 
