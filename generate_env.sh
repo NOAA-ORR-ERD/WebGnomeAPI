@@ -19,11 +19,6 @@ fi
 mkdir .tempenv
 cd .tempenv
 
-# pixi init && pixi add python"=${PYTHON_VER}"
-
-# pixi add --platform win-64 posix
-# # pixi add --platform osx-64 clang  ## !!!!!!!!!!!! Broken when trying to compile pygnome, can't find netcdf even though it's present.
-# pixi add --platform linux-64 clang
 
 echo "Cloning repositories..."
 
@@ -39,16 +34,10 @@ git clone https://${GIT_USER}:${GIT_TOKEN}@gitlab.orr.noaa.gov/gnome/pygnome.git
 git clone https://${GIT_USER}:${GIT_TOKEN}@gitlab.orr.noaa.gov/gnome/libgoods.git -b $LIBGOODS_VER --depth=10
 git clone https://${GIT_USER}:${GIT_TOKEN}@gitlab.orr.noaa.gov/gnome/webgnomeapi.git -b $WEBGNOME_API_VER --depth=10
 
-# awk '!/^#/ && NF' ./pygnome/py_gnome/conda_requirements.txt | while read -r requirement; do pixi add "$requirement"; done
-# awk '!/^#/ && NF' ./libgoods/conda_requirements.txt | while read -r requirement; do pixi add "$requirement"; done
-# awk '!/^#/ && NF' ./webgnomeapi/conda_requirements.txt | while read -r requirement; do pixi add "$requirement"; done
-
-# pixi add --pypi build pip
-
 rm -rf ./wheelhouse
 mkdir ./wheelhouse
 
-#NOTE: these could run in parallel -- is that worth trying to do?
+# NOTE: these could run in parallel -- is that worth trying to do?
 
 echo "Build the Wheels 🛞"
 pushd ./libgoods
@@ -73,6 +62,7 @@ cp webgnomeapi/pixi.toml ./
 cp webgnomeapi/pixi.lock ./
 
 echo "Package and inject our build wheels"
+# this creates an environment.sh script.
 pixi exec pixi-pack -e run \
                     --create-executable \
                     --inject ./wheelhouse/libgoods*.whl \
@@ -80,8 +70,7 @@ pixi exec pixi-pack -e run \
                     --inject ./wheelhouse/webgnome_api*.whl \
                     pixi.toml
 
-# pixi exec pixi-pack --manifest-pack pixi.toml \
-#                     --create-executable \
-#                     --inject $(pwd)/$(find ./wheelhouse/libgoods*.whl) \
-# 				    --inject $(pwd)/$(find ./wheelhouse/gnome*.whl) \
-# 					--inject $(pwd)/$(find ./wheelhouse/webgnome_api*.whl)
+# list the created environment
+# this doesn't work, 'cause we dont have an environment.tar file
+# tar -tf environment.tar | grep -E '\.(conda|tar\.bz2)$' > environment_listing.txt
+# this will have to be done in the dockerfile after unpacking the environment.
