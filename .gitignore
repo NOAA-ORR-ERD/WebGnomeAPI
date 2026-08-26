@@ -6,9 +6,7 @@ goods_list_models_log.txt
 wheelhouse/*.whl
 
 # stuff created by pixi pack
-activate.sh
-env/
-environment.tar
+environment.sh
 environment_listing.txt
 
 # general stuff:

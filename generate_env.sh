@@ -53,7 +53,7 @@ mkdir ./wheelhouse
 echo "Build the Wheels 🛞"
 pushd ./libgoods
 git fetch --tags
-pixi run build_wheel
+pixi $READLINE_ARGUMENT
 cp dist/libgoods*.whl ../wheelhouse/
 popd
 
@@ -73,6 +73,7 @@ cp webgnomeapi/pixi.toml ./
 cp webgnomeapi/pixi.lock ./
 
 echo "Package and inject our build wheels"
+# this creates an environment.sh script.
 pixi exec pixi-pack -e run \
                     --create-executable \
                     --inject ./wheelhouse/libgoods*.whl \
@@ -81,8 +82,9 @@ pixi exec pixi-pack -e run \
                     pixi.toml
 
 # list the created environment
-tar -tf environment.tar | grep -E '\.(conda|tar\.bz2)$' > environment_listing.txt
-
+# this doesn't work, 'cause we dont have an environment.tar file
+# tar -tf environment.tar | grep -E '\.(conda|tar\.bz2)$' > environment_listing.txt
+# this will have to be done in the dockerfile after unpacking the environment.
 
 
 # pixi exec pixi-pack --manifest-pack pixi.toml \
