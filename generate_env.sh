@@ -80,6 +80,11 @@ pixi exec pixi-pack -e run \
                     --inject ./wheelhouse/webgnome_api*.whl \
                     pixi.toml
 
+# list the created environment
+tar -tf environment.tar | grep -E '\.(conda|tar\.bz2)$' > environment_listing.txt
+
+
+
 # pixi exec pixi-pack --manifest-pack pixi.toml \
 #                     --create-executable \
 #                     --inject $(pwd)/$(find ./wheelhouse/libgoods*.whl) \

@@ -56,7 +56,7 @@ mapbox_earcut = "*"
 pyogrio = "*"
 pyproj = "*"
 shapely = ">=2.1.2"
-gridded = ">=0.7.5,<0.8"
+gridded = ">=0.8.0,<0.9"
 pynucos = ">=3.4.0"
 py_gd = ">=2.3.3"
 adios_db = ">=1.2.7"
@@ -147,7 +147,7 @@ install = { cmd = "pip install --root-user-action=ignore --force-reinstall --no-
 # install just the wheel, assuming it's built
 install_wheel = { cmd = "pip install --root-user-action=ignore --force-reinstall --no-index --find-links=./dist/  webgnome_api"}
 
-
+# the libgoods and pygnome wheels need to have already been installed
 install_libgoods = {cmd = "pip install --root-user-action=ignore --pre --no-index --no-deps --force-reinstall --find-links=./wheelhouse libgoods"}
 install_pygnome = {cmd = "pip install --root-user-action=ignore --pre --no-index --no-deps --force-reinstall --find-links=./wheelhouse gnome"}
 

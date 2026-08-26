@@ -107,14 +107,15 @@ def get_environment():
     try:
         result = subprocess.run(["pixi", "list"], capture_output=True, text=True)
         contents = result.stdout
-    except Exception: # any exception will let it more on
-        # look for conda environment file
-        envpath = Path(__file__).parent / "deployed_environment.yaml"
+    except Exception: # any exception will let it move on
+        # look for conda / pixi environment file
+        envpath = Path(__file__).parent / "environment_listing.txt"
         try:
             with open(envpath) as envfile:
                 contents = envfile.read()
         except Exception: # I don't like a bare except, but really,
-                # if anything goes wrong, we don't want to barf out.
+                          # if anything goes wrong, we don't want it to
+                          # barf out.
             contents = "Deployed Environment file could not be read"
     html = f"<pre>\n{contents}\n</pre>"
 
