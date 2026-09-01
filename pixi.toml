@@ -82,6 +82,18 @@ docutils = "*"
 htmlmin = "*"
 jsmin = "*"
 
+# we need this until we have conda packages for pygnome
+[feature.pygnome-build.dependencies] # also what libgoods needs for building
+cython  = ">=3"
+pip = "*"
+python-build = "*"
+cmake = "*"
+ninja = "*"
+scikit-build-core = ">=0.9.9"
+# rattler-build = "*"
+setuptools-scm = ">=8"
+setuptools = ">=80"
+
 # we need this until we have conda packages for libgoods.
 [feature.libgoods.dependencies]
 python = ">=3.12,<3.15"
@@ -124,7 +136,7 @@ redis-server = "*"
 # redis-server = "*"
 
 [environments]
-default = { features = ["libgoods", "pygnome", "test", "build", "redis", "dev"], solve-group = "default" }
+default = { features = ["libgoods", "pygnome", "test", "build", "redis", "dev","pygnome-build"], solve-group = "default" }
 
 run = {features = ["libgoods", "pygnome"]}
 
@@ -150,6 +162,9 @@ install_wheel = { cmd = "pip install --root-user-action=ignore --force-reinstall
 # the libgoods and pygnome wheels need to have already been installed
 install_libgoods = {cmd = "pip install --root-user-action=ignore --pre --no-index --no-deps --force-reinstall --find-links=./wheelhouse libgoods"}
 install_pygnome = {cmd = "pip install --root-user-action=ignore --pre --no-index --no-deps --force-reinstall --find-links=./wheelhouse gnome"}
+
+install_pygnome_edit = {cmd = "pip install --no-deps --no-build-isolation -e .", cwd = "../pygnome/py_gnome"}
+install_libgoods_edit = {cmd = "pip install --no-deps --no-build-isolation -e .", cwd = "../libgoods"}
 
 compile_locations = {cmd = "python location_files/compile_locations.py"}
 # NOTE: redis server needs to be running for tests to work
