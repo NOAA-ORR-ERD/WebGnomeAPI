@@ -2,8 +2,10 @@
 Functional tests for the Mover Web API
 """
 import time
+
 import pytest
-from .base import FunctionalTestBase, MODELS_DIR
+
+from .base import MODELS_DIR, FunctionalTestBase
 
 
 class BaseMoverTests(FunctionalTestBase):
@@ -27,7 +29,7 @@ class BaseMoverTests(FunctionalTestBase):
 
     def test_get_invalid_id(self):
         obj_id = 0xdeadbeef
-        self.testapp.get('/mover/{0}'.format(obj_id), status=404)
+        self.testapp.get(f'/mover/{obj_id}', status=404)
 
     def test_get_valid_id(self):
         # 1. Create the object by performing a put with no id
@@ -37,7 +39,7 @@ class BaseMoverTests(FunctionalTestBase):
         resp1 = self.testapp.post_json('/mover', params=self.req_data)
 
         obj_id = resp1.json_body['id']
-        resp2 = self.testapp.get('/mover/{0}'.format(obj_id))
+        resp2 = self.testapp.get(f'/mover/{obj_id}')
 
         for a in ('id', 'obj_type', 'active_range'):
             assert resp2.json_body[a] == resp1.json_body[a]
@@ -89,7 +91,7 @@ class SimpleMoverTests(BaseMoverTests):
         self.check_updates(resp.json_body)
 
     def check_create_properties(self, response):
-        super(SimpleMoverTests, self).check_create_properties(response)
+        super().check_create_properties(response)
 
         # specific to SimpleMover()
         assert 'velocity' in response.json_body
@@ -152,7 +154,7 @@ class WindMoverTests(BaseMoverTests):
         resp1 = self.testapp.post_json('/mover', params=self.req_data)
 
         obj_id = resp1.json_body['id']
-        resp2 = self.testapp.get('/mover/{0}'.format(obj_id))
+        resp2 = self.testapp.get(f'/mover/{obj_id}')
 
         for a in ('id', 'obj_type', 'active_range'):
             assert resp2.json_body[a] == resp1.json_body[a]
@@ -206,7 +208,7 @@ class WindMoverTests(BaseMoverTests):
         return resp.json_body
 
     def check_create_properties(self, response):
-        super(WindMoverTests, self).check_create_properties(response)
+        super().check_create_properties(response)
 
         # specific to WindMover()
         assert 'uncertain_angle_scale' in response.json_body
@@ -313,11 +315,11 @@ class RandomMover3DTests(BaseMoverTests):
         self.check_updates(resp.json_body)
 
         model_id = resp.json_body['id']
-        resp = self.testapp.get('/mover/{0}'.format(model_id))
+        resp = self.testapp.get(f'/mover/{model_id}')
         self.check_updates(resp.json_body)
 
     def check_create_properties(self, response):
-        super(RandomMover3DTests, self).check_create_properties(response)
+        super().check_create_properties(response)
 
         # specific to SimpleMover()
         assert 'velocity' in response.json_body
@@ -381,7 +383,7 @@ class CatsMoverTests(BaseMoverTests):
         self.check_updates(resp.json_body)
 
         model_id = resp.json_body['id']
-        resp = self.testapp.get('/mover/{0}'.format(model_id))
+        resp = self.testapp.get(f'/mover/{model_id}')
         self.check_updates(resp.json_body)
 
     def check_create_properties(self, response):
@@ -881,7 +883,7 @@ class PyMoverTests(FunctionalTestBase):
         resp1 = self.testapp.post_json('/mover', params=self.req_data)
 
         obj_id = resp1.json_body['id']
-        resp2 = self.testapp.get('/mover/{0}'.format(obj_id))
+        resp2 = self.testapp.get(f'/mover/{obj_id}')
 
         for a in ('id', 'obj_type', 'active_range'):
             assert resp2.json_body[a] == resp1.json_body[a]

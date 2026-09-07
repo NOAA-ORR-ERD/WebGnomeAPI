@@ -1,9 +1,10 @@
 """
 Functional tests for the Gnome Outputter object Web API
 """
-from .base import FunctionalTestBase, MODELS_DIR
-
 from pprint import PrettyPrinter
+
+from .base import MODELS_DIR, FunctionalTestBase
+
 pp = PrettyPrinter(indent=2)
 
 
@@ -30,7 +31,7 @@ class OutputterTests(FunctionalTestBase):
 
     def test_get_invalid_id(self):
         obj_id = 0xdeadbeef
-        self.testapp.get('/outputter/{0}'.format(obj_id), status=404)
+        self.testapp.get(f'/outputter/{obj_id}', status=404)
 
     def test_post_no_payload(self):
         self.testapp.post_json('/outputter', status=400)
@@ -56,7 +57,7 @@ class OutputterTests(FunctionalTestBase):
         resp1 = self.testapp.post_json('/outputter', params=self.req_data)
 
         obj_id = resp1.json_body['id']
-        resp2 = self.testapp.get('/outputter/{0}'.format(obj_id))
+        resp2 = self.testapp.get(f'/outputter/{obj_id}')
 
         self.check_created_values(resp1.json_body, resp2.json_body)
 
@@ -269,7 +270,7 @@ class IceImageOutputterTests(IceJsonOutputterTests):
         Tests out the Gnome GeoJson object API
     '''
     def setUp(self):
-        super(IceImageOutputterTests, self).setUp()
+        super().setUp()
         self.req_data['obj_type'] = 'gnome.outputters.IceImageOutput'
 
     def check_created_values(self, json_obj1, json_obj2):

@@ -28,10 +28,7 @@ from gevent import pywsgi
 from geventwebsocket.handler import WebSocketHandler
 
 # using setuptools_scm to write a _version.py file
-try:
-    from ._version import version as __version__
-except ImportError:
-    __version__ = "unknown"
+from ._version import version as __version__
 
 
 logging.basicConfig()

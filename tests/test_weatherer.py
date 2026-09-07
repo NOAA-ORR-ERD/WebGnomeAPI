@@ -28,7 +28,7 @@ class BaseWeathererTests(FunctionalTestBase):
 
     def test_get_invalid_id(self):
         obj_id = 0xdeadbeef
-        self.testapp.get('/weatherer/{0}'.format(obj_id), status=404)
+        self.testapp.get(f'/weatherer/{obj_id}', status=404)
 
     def test_get_valid_id(self):
         # 1. create the object by performing a put with no id
@@ -38,7 +38,7 @@ class BaseWeathererTests(FunctionalTestBase):
         resp1 = self.testapp.post_json('/weatherer', params=self.req_data)
 
         obj_id = resp1.json_body['id']
-        resp2 = self.testapp.get('/weatherer/{0}'.format(obj_id))
+        resp2 = self.testapp.get(f'/weatherer/{obj_id}')
 
         for k in ('id', 'obj_type', 'active_range', 'on'):
             assert resp2.json_body[k] == resp1.json_body[k]

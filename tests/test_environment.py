@@ -3,9 +3,8 @@ Functional tests for the Gnome Environment object Web API
 These include (Wind, Tide, etc.)
 """
 
-from pathlib import Path
 
-from .base import FunctionalTestBase, MODELS_DIR
+from .base import MODELS_DIR, FunctionalTestBase
 
 
 class WindTests(FunctionalTestBase):
@@ -40,7 +39,7 @@ class WindTests(FunctionalTestBase):
 
     def test_get_invalid_id(self):
         obj_id = 0xdeadbeef
-        self.testapp.get('/environment/{0}'.format(obj_id), status=404)
+        self.testapp.get(f'/environment/{obj_id}', status=404)
 
     def test_get_valid_id(self):
         # 1. create the object by performing a put with no id
@@ -50,7 +49,7 @@ class WindTests(FunctionalTestBase):
         resp1 = self.testapp.post_json('/environment', params=self.req_data)
 
         obj_id = resp1.json_body['id']
-        resp2 = self.testapp.get('/environment/{0}'.format(obj_id))
+        resp2 = self.testapp.get(f'/environment/{obj_id}')
 
         for k in ('id', 'obj_type'):
             assert resp2.json_body[k] == resp1.json_body[k]
@@ -83,7 +82,7 @@ class WindTests(FunctionalTestBase):
         req_data = resp.json_body
         self.perform_updates(req_data)
 
-        resp = self.testapp.put_json('/environment/{0}'.format(obj_id),
+        resp = self.testapp.put_json(f'/environment/{obj_id}',
                                      params=req_data)
         self.check_updates(resp.json_body)
 
@@ -120,7 +119,6 @@ class TideTests(WindTests):
             Currently, it does not make sense to update any Tide object
             attributes.
         '''
-        pass
 
     def check_updates(self, json_obj):
         '''
@@ -129,7 +127,6 @@ class TideTests(WindTests):
             Currently, it does not make sense to update any Tide object
             attributes.
         '''
-        pass
 
 
 class WaterTests(WindTests):
@@ -161,7 +158,6 @@ class WaterTests(WindTests):
             Currently, it does not make sense to update any Tide object
             attributes.
         '''
-        pass
 
     def check_updates(self, json_obj):
         '''
@@ -170,4 +166,3 @@ class WaterTests(WindTests):
             Currently, it does not make sense to update any Tide object
             attributes.
         '''
-        pass

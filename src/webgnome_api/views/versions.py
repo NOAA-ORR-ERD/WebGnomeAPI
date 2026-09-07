@@ -104,6 +104,10 @@ def get_environment():
     Otherwise, if there is a conda environment file in place, it will be read and
     return in a <pre> tag.
     '''
+    # set up to read pixi.lock (which is yaml)
+    # data  = yaml.load(f, yaml.Loader)
+    # data['environments']['run']['packages']['linux-64']
+
     try:
         result = subprocess.run(["pixi", "list"], capture_output=True, text=True)
         contents = result.stdout

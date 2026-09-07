@@ -2,11 +2,11 @@
 Functional tests for the Gnome Environment object Web API
 These include (Wind, Tide, etc.)
 """
-import ujson
+
+from pprint import PrettyPrinter
 
 from .base import FunctionalTestBase
 
-from pprint import PrettyPrinter
 pp = PrettyPrinter(indent=2)
 
 
@@ -49,7 +49,7 @@ class ExceptionTests(FunctionalTestBase):
         req_data = resp.json_body
         req_data['units'] = 'bogus'
 
-        resp = self.testapp.put_json('/environment/{0}'.format(obj_id),
+        resp = self.testapp.put_json(f'/environment/{obj_id}',
                                      params=req_data,
                                      expect_errors=True)
         print('status:', (resp.status_code,))
@@ -127,7 +127,7 @@ class ModelExceptionTests(FunctionalTestBase):
         resp = self.testapp.put_json('/model', params=model1,
                                      expect_errors=True)
         print('status:', (resp.status_code,))
-        print(('json_body: {}'.format(resp.json_body)))
+        print(f'json_body: {resp.json_body}')
         error_resp = resp.json_body
 
         print('json_body:')

@@ -2,6 +2,7 @@
 Functional tests for the Gnome Spill object Web API
 """
 import pprint
+
 pp = pprint.PrettyPrinter(indent=2)
 
 from .base import FunctionalTestBase
@@ -53,7 +54,7 @@ class SpillTests(FunctionalTestBase):
 
     def test_get_invalid_id(self):
         obj_id = 0xdeadbeef
-        self.testapp.get('/spill/{0}'.format(obj_id), status=404)
+        self.testapp.get(f'/spill/{obj_id}', status=404)
 
     def test_get_valid_id(self):
         # 1. create a Release object
@@ -72,7 +73,7 @@ class SpillTests(FunctionalTestBase):
         resp1 = self.testapp.post_json('/spill', params=self.req_data)
 
         obj_id = resp1.json_body['id']
-        resp2 = self.testapp.get('/spill/{0}'.format(obj_id))
+        resp2 = self.testapp.get(f'/spill/{obj_id}')
 
         for k in self.fields_to_check:
             assert resp2.json_body[k] == resp1.json_body[k]
@@ -185,7 +186,7 @@ class SpillNestedTests(FunctionalTestBase):
         resp1 = self.testapp.post_json('/spill', params=self.req_data)
 
         obj_id = resp1.json_body['id']
-        resp2 = self.testapp.get('/spill/{0}'.format(obj_id))
+        resp2 = self.testapp.get(f'/spill/{obj_id}')
 
         #print
         #pp.pprint(resp2.json_body)
@@ -196,11 +197,11 @@ class SpillNestedTests(FunctionalTestBase):
         assert 'id' in spill_body['substance']
 
         obj_id = spill_body['release']['id']
-        resp2 = self.testapp.get('/release/{0}'.format(obj_id))
+        resp2 = self.testapp.get(f'/release/{obj_id}')
         assert 'id' in resp2.json_body
 
         obj_id = spill_body['substance']['id']
-        resp2 = self.testapp.get('/substance/{0}'.format(obj_id))
+        resp2 = self.testapp.get(f'/substance/{obj_id}')
         assert 'id' in resp2.json_body
 
 
@@ -208,7 +209,7 @@ class SpillNestedTests(FunctionalTestBase):
         resp1 = self.testapp.post_json('/spill', params=self.req_data)
 
         obj_id = resp1.json_body['id']
-        resp2 = self.testapp.get('/spill/{0}'.format(obj_id))
+        resp2 = self.testapp.get(f'/spill/{obj_id}')
 
         req2 = resp2.json_body
         req2['on'] = False

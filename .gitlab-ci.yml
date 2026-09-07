@@ -8,12 +8,72 @@ variables:
   GIT_DEPTH: '0'
 
 stages:
-  - Build
-  - Test
+  - TestSource
+  - BuildImages
+  - TestImages
   - Deploy
 
+Build Dependency Wheels:
+  stage: TestSource
+  allow_failure: false
+  image: $PIXI_IMAGE_NAME
+  before_script:
+    - apt-get update
+    - apt-get upgrade -y
+    - apt-get install -y git g++ make libxext-dev libsm-dev libxrender-dev
+
+  script:
+    - mkdir -p wheelhouse
+    - git clone
+      https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.orr.noaa.gov/gnome/pygnome.git
+      -b ${PYGNOME_VER} --depth=10
+    - pushd pygnome/py_gnome
+#    - pixi run -e build312 build_wheel
+    - pixi run -e build313 build_wheel
+    - cp dist/gnome*.whl ../../wheelhouse
+    - popd
+
+    # main should be replaced with LIBGOODS_VER variable!
+    - git clone
+      https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.orr.noaa.gov/gnome/libgoods.git
+      -b ${LIBGOODS_VER} --depth=10
+    - pushd libgoods
+    - pixi run build_wheel
+    - cp dist/libgoods*.whl ../wheelhouse
+    - popd
+
+    - echo "this is what's in the wheelhouse"
+    - ls ./wheelhouse
+
+  artifacts:
+    paths:
+      - ./wheelhouse
+
+Test Source:
+  stage: TestSource
+  allow_failure: false
+  image: $PIXI_IMAGE_NAME
+  needs:
+    - Build Dependency Wheels
+  before_script:
+    - apt-get install -y redis
+    - redis-server --daemonize yes
+
+  script:
+    # wheels should be there from the artifacts 
+    # of the Build Dependency Wheels job
+    - echo "this is what's in the wheelhouse"
+    - ls ./wheelhouse
+    - pixi run build_wheel
+    - pixi run -e test test
+    - cp dist/webgnome_api*.whl ./wheelhouse
+
+  artifacts:
+    paths:
+      - ./wheelhouse
+
 .build_template: &build_definition
-  stage: Build
+  stage: BuildImages
   image: docker:dind
   services:
     - docker:dind
@@ -123,53 +183,18 @@ stages:
     - if: $CI_COMMIT_TAG # only run for tags
 
 .test_image_template: &test_image_definition
-  stage: Test
+  stage: TestImages
   tags:
     - docker
   script:
-    - apt update
-    - apt install redis -y
+    - apt-get update
+    - apt-get install -y redis
     - redis-server --daemonize yes
     - rm -rf ./location_files
     - ln -s /location_files ./location_files
-    - /env/bin/pip install pytest webtest>=2.0 testfixtures
-    - /env/bin/pytest --pyargs webgnome_api
+    - /env/bin/pip install --root-user-action ignore pytest webtest>=2.0 testfixtures
+    - cd tests && /env/bin/pytest
 
-Build Dependency Wheels:
-  stage: Build
-  allow_failure: false
-  image: $PIXI_IMAGE_NAME
-  before_script:
-    - apt-get update
-    - apt-get upgrade -y
-    - apt-get install git g++ make libxext-dev libsm-dev libxrender-dev -y
-
-  script:
-    - mkdir -p wheelhouse
-    - git clone
-      https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.orr.noaa.gov/gnome/pygnome.git
-      -b ${PYGNOME_VER} --depth=10
-    - pushd pygnome/py_gnome
-    - pixi run -e build312 build_wheel
-    - pixi run -e build313 build_wheel
-    - cp dist/gnome*.whl ../../wheelhouse
-    - popd
-
-    # main should be replaced with LIBGOODS_VER variable!
-    - git clone
-      https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.orr.noaa.gov/gnome/libgoods.git
-      -b ${LIBGOODS_VER} --depth=10
-    - pushd libgoods
-    - pixi run build_wheel
-    - cp dist/libgoods*.whl ../wheelhouse
-    - popd
-
-    - echo "this is what's in the wheelhouse"
-    - ls ./wheelhouse
-
-  artifacts:
-    paths:
-      - ./wheelhouse
 
 Build Dev Docker Image:
   <<: *build_definition
@@ -179,26 +204,6 @@ Build Prod Docker Image:
   <<: *build_definition
   <<: *prod_definition
 
-Test Source:
-  stage: Test
-  allow_failure: false
-  image: $PIXI_IMAGE_NAME
-  needs:
-    - Build Dependency Wheels
-  before_script:
-    - apt-get install -y redis
-    - redis-server --daemonize yes
-
-  script:
-    - echo "this is what's in the wheelhouse"
-    - ls ./wheelhouse
-    - pixi run build_wheel
-    - pixi run -e test test
-    - cp dist/webgnome_api*.whl ./wheelhouse
-
-  artifacts:
-    paths:
-      - ./wheelhouse
 
 Test Dev Image:
   image:
@@ -208,7 +213,12 @@ Test Dev Image:
     - job: Build Dev Docker Image
       artifacts: false
   <<: *test_image_definition
-  <<: *dev_definition
+  variables:
+    GIT_STRATEGY: clone
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" # Skip for merge requests
+      when: never
+    - if: $CI_COMMIT_REF_NAME
 
 Test Prod Image:
   image:
@@ -218,7 +228,12 @@ Test Prod Image:
     - job: Build Prod Docker Image
       artifacts: false
   <<: *test_image_definition
-  <<: *prod_definition
+  variables:
+    GIT_STRATEGY: clone
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" # Skip for merge requests
+      when: never
+    - if: $CI_COMMIT_TAG # only run for tags
 
 Push Dev to ECR and Update Fargate Service:
   needs:

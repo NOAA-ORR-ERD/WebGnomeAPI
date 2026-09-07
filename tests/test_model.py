@@ -2,9 +2,10 @@
 Functional tests for the Model Web API
 """
 # from gnome.multi_model_broadcast import ModelBroadcaster
-from .base import FunctionalTestBase, MODELS_DIR
-
 from pprint import PrettyPrinter
+
+from .base import MODELS_DIR, FunctionalTestBase
+
 pp = PrettyPrinter(indent=2)
 
 
@@ -49,7 +50,7 @@ class ModelTests(FunctionalTestBase):
 
     def test_get_model_invalid_id(self):
         obj_id = 0xdeadbeef
-        self.testapp.get('/model/{0}'.format(obj_id), status=404)
+        self.testapp.get(f'/model/{obj_id}', status=404)
 
     def test_get_model_invalid_id_active(self):
         '''
@@ -59,7 +60,7 @@ class ModelTests(FunctionalTestBase):
         self.testapp.get('/model')
 
         obj_id = 0xdeadbeef
-        self.testapp.get('/model/{0}'.format(obj_id), status=404)
+        self.testapp.get(f'/model/{obj_id}', status=404)
 
     def test_get_model_valid_id(self):
         resp = self.testapp.post_json('/model')

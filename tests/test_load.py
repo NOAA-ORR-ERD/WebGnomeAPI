@@ -3,12 +3,9 @@ Functional tests for the Gnome Location object Web API
 """
 import zipfile
 
-import pytest
-
 from gnome.model import Model
 
-from .base import FunctionalTestBase, MODELS_DIR
-
+from .base import MODELS_DIR, FunctionalTestBase
 
 TEST_SAVEFILE = str(MODELS_DIR / "long_island_sound.gnome")
 TEST_UPLOAD_SAVEFILE = str(MODELS_DIR / "SaveModel.gnome")

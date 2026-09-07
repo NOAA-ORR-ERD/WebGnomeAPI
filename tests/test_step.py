@@ -2,15 +2,14 @@
 Functional tests for the Gnome Location object Web API
 """
 import datetime
+from pprint import PrettyPrinter
+
 import dateutil.parser
-
 import pytest
-
 from gnome.spills.gnome_oil import GnomeOil
 
 from .base import FunctionalTestBase
 
-from pprint import PrettyPrinter
 pp = PrettyPrinter(indent=2, width=120)
 
 
@@ -654,12 +653,12 @@ class StepTest(FunctionalTestBase):
         start_time = dateutil.parser.parse(model1['start_time'])
 
         duration = 5 * 24 * 60 * 60
-        model1['duration'] = '{}'.format(float(duration))
-        print(('model duration: {} hours'
-               .format(float(model1['duration']) / 60 / 60)))
+        model1['duration'] = f'{float(duration)}'
+        print('model duration: {} hours'
+               .format(float(model1['duration']) / 60 / 60))
 
         model1['time_step'] = 900.0
-        print(('model timestep: {} seconds'.format(model1['time_step'])))
+        print('model timestep: {} seconds'.format(model1['time_step']))
 
         # The location file we selected should have:
         # - a registered map

@@ -6,9 +6,10 @@ even though that's not what they were nominally testing..
 
 We should add one for a real GnomeOil though!
 """
+import pytest
+
 from .base import FunctionalTestBase
 
-import pytest
 
 class SubstanceBase(FunctionalTestBase):
     '''
@@ -34,7 +35,7 @@ class SubstanceBase(FunctionalTestBase):
 
     def test_get_invalid_id(self):
         obj_id = 0xdeadbeef
-        self.testapp.get('/substance/{0}'.format(obj_id), status=404)
+        self.testapp.get(f'/substance/{obj_id}', status=404)
 
     def test_get_valid_id(self):
         # 1. create the object by performing a put with no id
@@ -44,7 +45,7 @@ class SubstanceBase(FunctionalTestBase):
         resp1 = self.testapp.post_json('/substance', params=self.req_data)
 
         obj_id = resp1.json_body['id']
-        resp2 = self.testapp.get('/substance/{0}'.format(obj_id))
+        resp2 = self.testapp.get(f'/substance/{obj_id}')
 
         for k in self.fields_to_check:
             assert resp2.json_body[k] == resp1.json_body[k]
@@ -84,14 +85,12 @@ class SubstanceBase(FunctionalTestBase):
             We can overload this function when subclassing our tests
             for new object types.
         '''
-        pass
 
     def check_updates(self, json_obj):
         '''
             We can overload this function when subclassing our tests
             for new object types.
         '''
-        pass
 
 
 # # this is doing nothing as windages are always(?) required
@@ -130,7 +129,7 @@ class SubstanceWithRiseVelDistTest(SubstanceBase):
         resp1 = self.testapp.post_json('/substance', params=self.req_data)
 
         obj_id = resp1.json_body['id']
-        resp2 = self.testapp.get('/substance/{0}'.format(obj_id))
+        resp2 = self.testapp.get(f'/substance/{obj_id}')
 
         for k in self.fields_to_check:
             assert resp2.json_body[k] == resp1.json_body[k]
@@ -167,9 +166,9 @@ class SubstanceWithRiseVelDistTest(SubstanceBase):
         self.check_updates(resp.json_body)
 
     def perform_updates(self, json_obj):
-        super(SubstanceWithRiseVelDistTest, self).perform_updates(json_obj)
+        super().perform_updates(json_obj)
         # there is nothing to update directly inside this object
 
     def check_updates(self, json_obj):
-        super(SubstanceWithRiseVelDistTest, self).check_updates(json_obj)
+        super().check_updates(json_obj)
         # there is nothing to check directly inside this object
