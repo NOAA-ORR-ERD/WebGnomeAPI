@@ -3,6 +3,7 @@ Functional tests for the Gnome Release object Web API
 """
 import pytest
 import webtest
+
 from .base import FunctionalTestBase
 
 
@@ -57,7 +58,7 @@ class ReleaseTests(FunctionalTestBase):
 
     def test_get_invalid_id(self):
         obj_id = 0xdeadbeef
-        self.testapp.get('/release/{0}'.format(obj_id), status=404)
+        self.testapp.get(f'/release/{obj_id}', status=404)
 
     def test_post_no_payload(self):
         self.testapp.post_json('/release', status=400)
@@ -113,7 +114,7 @@ class PointLineReleaseTests(ReleaseTests):
         resp1 = self.testapp.post_json('/release', params=self.req_data)
 
         obj_id = resp1.json_body['id']
-        resp2 = self.testapp.get('/release/{0}'.format(obj_id))
+        resp2 = self.testapp.get(f'/release/{obj_id}')
 
         for k in ('id', 'obj_type'):
             assert resp2.json_body[k] == resp1.json_body[k]
@@ -133,12 +134,12 @@ class PointLineReleaseTests(ReleaseTests):
         self.check_updates(resp.json_body)
 
     def perform_updates(self, json_obj):
-        super(PointLineReleaseTests, self).perform_updates(json_obj)
+        super().perform_updates(json_obj)
         json_obj['start_position'] = (100.0, 100.0, 0.0)
         json_obj['end_position'] = (50.0, 50.0, 10.0)
 
     def check_updates(self, json_obj):
-        super(PointLineReleaseTests, self).check_updates(json_obj)
+        super().check_updates(json_obj)
         assert all([i == j
                     for i, j in zip(json_obj['start_position'],
                                     (100.0, 100.0, 0.0))
@@ -169,7 +170,7 @@ class BasicReleaseTests(ReleaseTests):
         rel1 = resp.json_body
 
         obj_id = rel1['id']
-        resp = self.testapp.get('/release/{0}'.format(obj_id))
+        resp = self.testapp.get(f'/release/{obj_id}')
         rel2 = resp.json_body
 
         for k in ('id', 'obj_type'):

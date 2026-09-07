@@ -3,11 +3,11 @@ Security tests for the Gnome Location object Web API
 
 These are not exhaustive.
 """
-import pytest
+
+from pprint import PrettyPrinter
 
 from .base import FunctionalTestBase
 
-from pprint import PrettyPrinter
 pp = PrettyPrinter(indent=2, width=120)
 
 

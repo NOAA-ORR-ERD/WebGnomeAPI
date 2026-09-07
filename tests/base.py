@@ -6,15 +6,15 @@ import shutil
 from pathlib import Path
 from unittest import TestCase
 
-from pyramid import testing
 from paste.deploy.loadwsgi import appconfig
+from pyramid import testing
 from webtest import TestApp
 
 from webgnome_api import main
 
 HERE = Path(__file__).parent
 
-MODELS_DIR = HERE.parent.parent / "models"
+MODELS_DIR = HERE.parent / "models"
 
 
 class GnomeTestCase(TestCase):
@@ -22,13 +22,13 @@ class GnomeTestCase(TestCase):
         self.project_root = str(HERE.resolve())
 
     def get_settings(self,
-                     config_file='../../config-test.ini#webgnome_api'):
+                     config_file='../config-test.ini#webgnome_api'):
         return appconfig('config:%s' % config_file, relative_to=str(HERE))
 
 
 class FunctionalTestBase(GnomeTestCase):
     def setUp(self):
-        super(FunctionalTestBase, self).setUp()
+        super().setUp()
 
         self.settings = self.get_settings()
         app = main(None, **self.settings)
@@ -90,7 +90,7 @@ class UnitTestBase(GnomeTestCase):
     """
 
     def setUp(self):
-        super(UnitTestBase, self).setUp()
+        super().setUp()
 
         self.config = testing.setUp()
         self.settings = self.get_settings()

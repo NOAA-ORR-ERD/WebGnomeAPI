@@ -7,13 +7,13 @@ We really need more tests!
 
 """
 # we're using Unittest Tests, so the pytest-mock fixtures don't work right
-from unittest import mock
 from pathlib import Path
-
-from .base import FunctionalTestBase, MODELS_DIR
+from unittest import mock
 
 import pytest
 import webtest.app
+
+from .base import MODELS_DIR, FunctionalTestBase
 
 try:
     import libgoods

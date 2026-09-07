@@ -9,7 +9,7 @@ name = "webgnome_api"
 description = "WebGnomeAPI: A web service that interfaces with py_gnome"
 
 dynamic = ["version", "readme"]
-requires-python = ">=3.10"
+requires-python = ">=3.13"
 license = "CC0-1.0"
 keywords = ["adios", "gnome", "oilspill", "modeling", "weathering", "trajectory"]
 authors = [
@@ -50,14 +50,14 @@ gen_gmail_token = "webgnome_api.scripts.gmail_utils:generate_token_cmd"
 include-package-data = true
 
 [tool.setuptools.packages.find]
-where = ["."]
-include = ["webgnome_api*"]
+where = ["src"]
+# include = ["./src/webgnome_api*"]
 
 [tool.setuptools.dynamic]
 readme = {file = ["README.rst"]}
 
 [tool.setuptools_scm]
-version_file = "src/libgoods/_version.py"
+version_file = "src/webgnome_api/_version.py"
 
 [tool.setuptools.package-data]
 webgnome_api = ['views/deployed_environment.yaml']

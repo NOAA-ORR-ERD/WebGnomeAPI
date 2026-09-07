@@ -8,9 +8,8 @@ In any case, we shouldn't need to test each one separately
 -- the API shouldn't be doing anything special for each object type.
 """
 
-from .base import FunctionalTestBase
 
-import pytest
+from .base import FunctionalTestBase
 
 
 class DistributionBase(FunctionalTestBase):
@@ -35,7 +34,7 @@ class DistributionBase(FunctionalTestBase):
 
     def test_get_invalid_id(self):
         obj_id = 0xdeadbeef
-        self.testapp.get('/distribution/{0}'.format(obj_id), status=404)
+        self.testapp.get(f'/distribution/{obj_id}', status=404)
 
     def test_get_valid_id(self):
         # 1. create the object by performing a post
@@ -45,7 +44,7 @@ class DistributionBase(FunctionalTestBase):
         resp1 = self.testapp.post_json('/distribution', params=self.req_data)
 
         obj_id = resp1.json_body['id']
-        resp2 = self.testapp.get('/distribution/{0}'.format(obj_id))
+        resp2 = self.testapp.get(f'/distribution/{obj_id}')
 
         for k in self.fields_to_check:
             assert resp2.json_body[k] == resp1.json_body[k]
@@ -87,14 +86,12 @@ class DistributionBase(FunctionalTestBase):
         We can overload this function when subclassing our tests
         for new object types.
         '''
-        pass
 
     def check_updates(self, json_obj):
         '''
         We can overload this function when subclassing our tests
         for new object types.
         '''
-        pass
 
 
 class UniformDistributionTests(DistributionBase):
@@ -105,13 +102,13 @@ class UniformDistributionTests(DistributionBase):
     fields_to_check = ('id', 'obj_type', 'low', 'high')
 
     def perform_updates(self, json_obj):
-        super(UniformDistributionTests, self).perform_updates(json_obj)
+        super().perform_updates(json_obj)
 
         json_obj['low'] = 0.1
         json_obj['high'] = 0.2
 
     def check_updates(self, json_obj):
-        super(UniformDistributionTests, self).check_updates(json_obj)
+        super().check_updates(json_obj)
 
         assert json_obj['low'] == 0.1
         assert json_obj['high'] == 0.2
@@ -125,13 +122,13 @@ class NormalDistributionTests(DistributionBase):
     fields_to_check = ('id', 'obj_type', 'mean', 'sigma')
 
     def perform_updates(self, json_obj):
-        super(NormalDistributionTests, self).perform_updates(json_obj)
+        super().perform_updates(json_obj)
 
         json_obj['mean'] = 0.1
         json_obj['sigma'] = 0.2
 
     def check_updates(self, json_obj):
-        super(NormalDistributionTests, self).check_updates(json_obj)
+        super().check_updates(json_obj)
 
         assert json_obj['mean'] == 0.1
         assert json_obj['sigma'] == 0.2
@@ -145,13 +142,13 @@ class LogNormalDistributionTests(DistributionBase):
     fields_to_check = ('id', 'obj_type', 'mean', 'sigma')
 
     def perform_updates(self, json_obj):
-        super(LogNormalDistributionTests, self).perform_updates(json_obj)
+        super().perform_updates(json_obj)
 
         json_obj['mean'] = 0.1
         json_obj['sigma'] = 0.2
 
     def check_updates(self, json_obj):
-        super(LogNormalDistributionTests, self).check_updates(json_obj)
+        super().check_updates(json_obj)
 
         assert json_obj['mean'] == 0.1
         assert json_obj['sigma'] == 0.2
@@ -167,7 +164,7 @@ class WeibullDistributionTests(DistributionBase):
     fields_to_check = ('id', 'obj_type', 'alpha', 'lambda_', 'min_', 'max_')
 
     def perform_updates(self, json_obj):
-        super(WeibullDistributionTests, self).perform_updates(json_obj)
+        super().perform_updates(json_obj)
 
         json_obj['alpha'] = 0.1
         json_obj['lambda_'] = 2.0
@@ -175,7 +172,7 @@ class WeibullDistributionTests(DistributionBase):
         json_obj['max_'] = 0.005
 
     def check_updates(self, json_obj):
-        super(WeibullDistributionTests, self).check_updates(json_obj)
+        super().check_updates(json_obj)
 
         assert json_obj['alpha'] == 0.1
         assert json_obj['lambda_'] == 2.0

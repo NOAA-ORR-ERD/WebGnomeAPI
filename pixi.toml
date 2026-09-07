@@ -120,6 +120,10 @@ python-build = "*"
 setuptools = ">=80"
 setuptools-scm = ">=8"
 
+[feature.dev.dependencies]
+ruff = "*"
+ipython = "*"
+
 [feature.dev.pypi-dependencies]
 webgnome_api = { path = "./", editable = true }
 
@@ -128,19 +132,26 @@ pytest = "*"
 webtest = ">=2.0,<3.0"
 testfixtures = "*"
 
-# # need redis server for Mac (could also do linux -- there is none for Windows)
+# redis server for Mac and Linux -- there is none for Windows)
+# used only by the redis task
 [feature.redis.target.osx-64.dependencies]
 redis-server = "*"
 
-# [target.osx-arm64.feature.redis.dependencies]
-# redis-server = "*"
+[feature.redis.target.osx-arm64.dependencies]
+redis-server = "*"
+
+[feature.redis.target.linux-64.dependencies]
+redis-server = "*"
+
 
 [environments]
-default = { features = ["libgoods", "pygnome", "test", "build", "redis", "dev","pygnome-build"], solve-group = "default" }
+default = { features = ["libgoods", "pygnome", "test", "build", "dev", "pygnome-build"], solve-group = "default" }
 
 run = {features = ["libgoods", "pygnome"]}
 
 test = {features = ["libgoods", "pygnome", "test"]}
+
+redis = {features = ["redis"]}
 
 
 [tasks]
@@ -150,7 +161,10 @@ test = {features = ["libgoods", "pygnome", "test"]}
 # install_local_deps = {cmd = ""}
 
 # need redis running for tests
+
 # redis = { cmd = """{% if "osx" in pixi.platform  %} redis-server --daemonize yes {% else %} echo "Not Starting redis -- it should be already running" {% endif %}"""}
+# I can't figure out how to do this automatically, but this should work if you call it.
+redis = { cmd = """redis-server --daemonize yes """, default-environment = "redis" }
 
 build_wheel = { cmd = "python -m build --skip-dependency-check ./", default-environment = "build"}
 
@@ -167,6 +181,7 @@ install_pygnome_edit = {cmd = "pip install --no-deps --no-build-isolation -e .",
 install_libgoods_edit = {cmd = "pip install --no-deps --no-build-isolation -e .", cwd = "../libgoods"}
 
 compile_locations = {cmd = "python location_files/compile_locations.py"}
+
 # NOTE: redis server needs to be running for tests to work
-test = { cmd = "pytest webgnome_api/tests/", depends-on = ["install_wheel", "install_libgoods", "install_pygnome", "compile_locations"], default-environment="test" }
+test = { cmd = "pytest", cwd = './tests', depends-on = ["install_wheel", "install_libgoods", "install_pygnome", "compile_locations"], default-environment="test" }
 

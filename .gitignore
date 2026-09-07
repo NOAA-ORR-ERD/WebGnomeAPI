@@ -1,22 +1,27 @@
 # webgnome_api specific
 dump.rdb
 
-goods_list_models_log.txt
-
 wheelhouse/*.whl
+
+config.ini
+
+location_files/*/compiled.json
+
+# should be auto-generated
+src/webgnome_api/_version.py
 
 # stuff created by pixi pack
 environment.sh
 environment_listing.txt
+
+# pixi
+.pixi/
 
 # general stuff:
 .DS_Store
 
 build/
 dist/
-# pixi
-
-.pixi/
 
 # python stuff:
 .coverage
@@ -26,25 +31,11 @@ dist/
 *~
 *.log
 *.log.*
-/*.egg
+*.egg
+*.egg-info/
 messages.*
 .cache
-config.ini
-staging.ini
-webgnome_api.ini
-compiled.json
-goods/*
-/help/views/form/map.rst
-/models/Model
-/models/images
-/models/session
-/models/persistent
-node_modules/
-/webgnome_api.egg-info
-/webgnome_api/tests/models/session
-/save_files
-/location_files/*/*/version.txt
-webgnome_api/webgnome_api.egg-info
+
 # pixi environments
 .pixi/*
 !.pixi/config.toml

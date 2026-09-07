@@ -1,12 +1,11 @@
 """
 Functional tests for the Gnome Map object Web API
 """
-from pathlib import Path
 from os.path import basename
-import webtest
+
 import ujson
 
-from .base import FunctionalTestBase, MODELS_DIR
+from .base import MODELS_DIR, FunctionalTestBase
 
 
 class MapTestBase(FunctionalTestBase):
@@ -51,7 +50,7 @@ class MapTestBase(FunctionalTestBase):
 
     def test_get_invalid_id(self):
         obj_id = 0xdeadbeef
-        self.testapp.get('/map/{0}'.format(obj_id), status=404)
+        self.testapp.get(f'/map/{obj_id}', status=404)
 
     def test_get_valid_id(self):
         # 1. create the object by performing a post
@@ -62,7 +61,7 @@ class MapTestBase(FunctionalTestBase):
         resp1 = self.testapp.post_json('/map', params=self.req_data)
 
         obj_id = resp1.json_body['id']
-        resp2 = self.testapp.get('/map/{0}'.format(obj_id))
+        resp2 = self.testapp.get(f'/map/{obj_id}')
 
         for k in self.fields_to_check:
             assert resp2.json_body[k] == resp1.json_body[k]
@@ -135,14 +134,12 @@ class MapTestBase(FunctionalTestBase):
             We can overload this function when subclassing our tests
             for new object types.
         '''
-        pass
 
     def check_updates(self, json_obj):
         '''
             We can overload this function when subclassing our tests
             for new object types.
         '''
-        pass
 
 
 class GnomeMapTest(FunctionalTestBase):
@@ -165,7 +162,7 @@ class GnomeMapTest(FunctionalTestBase):
 
     def test_get_invalid_id(self):
         obj_id = 0xdeadbeef
-        self.testapp.get('/map/{0}'.format(obj_id), status=404)
+        self.testapp.get(f'/map/{obj_id}', status=404)
 
     def test_get_valid_id(self):
         # 1. create the object by performing a post
@@ -175,7 +172,7 @@ class GnomeMapTest(FunctionalTestBase):
         resp1 = self.testapp.post_json('/map', params=self.req_data)
 
         obj_id = resp1.json_body['id']
-        resp2 = self.testapp.get('/map/{0}'.format(obj_id))
+        resp2 = self.testapp.get(f'/map/{obj_id}')
 
         for k in self.fields_to_check:
             assert resp2.json_body[k] == resp1.json_body[k]
@@ -217,14 +214,12 @@ class GnomeMapTest(FunctionalTestBase):
             We can overload this function when subclassing our tests
             for new object types.
         '''
-        pass
 
     def check_updates(self, json_obj):
         '''
             We can overload this function when subclassing our tests
             for new object types.
         '''
-        pass
 
 """
 class MapGeoJsonTest(FunctionalTestBase):

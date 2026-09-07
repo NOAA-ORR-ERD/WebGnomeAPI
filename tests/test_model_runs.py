@@ -2,13 +2,12 @@
 Functional tests for the Gnome Location object Web API
 """
 
-from gnome.spills.gnome_oil import GnomeOil
+from pprint import PrettyPrinter
 
 import pytest
+from gnome.spills.gnome_oil import GnomeOil
 
-from .base import FunctionalTestBase, MODELS_DIR
-
-from pprint import PrettyPrinter
+from .base import MODELS_DIR, FunctionalTestBase
 
 pp = PrettyPrinter(indent=2, width=120)
 

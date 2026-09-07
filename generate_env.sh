@@ -5,7 +5,7 @@ set -e
 PYTHON_VER=${PYTHON_VER:-3.13}
 PYGNOME_VER=${PYGNOME_VER:-main}
 LIBGOODS_VER=${LIBGOODS_VER:-main}
-WEBGNOME_API_VER=${WEBGNOME_API_VER:-pixi-tests}
+WEBGNOME_API_VER=${WEBGNOME_API_VER:-main}
 
 set -x
 
@@ -34,6 +34,11 @@ git clone https://${GIT_USER}:${GIT_TOKEN}@gitlab.orr.noaa.gov/gnome/pygnome.git
 git clone https://${GIT_USER}:${GIT_TOKEN}@gitlab.orr.noaa.gov/gnome/libgoods.git -b $LIBGOODS_VER --depth=10
 git clone https://${GIT_USER}:${GIT_TOKEN}@gitlab.orr.noaa.gov/gnome/webgnomeapi.git -b $WEBGNOME_API_VER --depth=10
 
+# we should figure out how to make use of the 
+# artifacts for the wheelhouse
+# echo "This is what's in the wheelhouse:"
+# ls ./wheelhouse
+# echo "deleting the wheelhouse:"
 rm -rf ./wheelhouse
 mkdir ./wheelhouse
 
