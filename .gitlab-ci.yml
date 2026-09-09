@@ -184,6 +184,9 @@ Test Source:
 
 .test_image_template: &test_image_definition
   stage: TestImages
+  variables:
+    SUPERVISOR_CONFIG: supervisord-api.conf
+    GIT_STRATEGY: none
   tags:
     - docker
   script:
@@ -215,8 +218,6 @@ Test Dev Image:
     - job: Build Dev Docker Image
       artifacts: false
   <<: *test_image_definition
-  variables:
-    GIT_STRATEGY: clone
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" # Skip for merge requests
       when: never
@@ -230,8 +231,6 @@ Test Prod Image:
     - job: Build Prod Docker Image
       artifacts: false
   <<: *test_image_definition
-  variables:
-    GIT_STRATEGY: clone
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" # Skip for merge requests
       when: never
