@@ -185,7 +185,7 @@ Test Source:
 .test_image_template: &test_image_definition
   stage: TestImages
   variables:
-    SUPERVISOR_CONFIG: supervisord-api.conf
+    SUPERVISOR_CONFIG: supervisord-api-test.conf
     GIT_STRATEGY: none
   tags:
     - docker
