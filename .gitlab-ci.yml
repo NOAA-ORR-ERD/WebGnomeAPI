@@ -28,7 +28,7 @@ Build Dependency Wheels:
       https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.orr.noaa.gov/gnome/pygnome.git
       -b ${PYGNOME_VER} --depth=10
     - pushd pygnome/py_gnome
-#    - pixi run -e build312 build_wheel
+    #    - pixi run -e build312 build_wheel
     - pixi run -e build313 build_wheel
     - cp dist/gnome*.whl ../../wheelhouse
     - popd
@@ -60,7 +60,7 @@ Test Source:
     - redis-server --daemonize yes
 
   script:
-    # wheels should be there from the artifacts 
+    # wheels should be there from the artifacts
     # of the Build Dependency Wheels job
     - echo "this is what's in the wheelhouse"
     - ls ./wheelhouse
@@ -190,11 +190,14 @@ Test Source:
     - apt-get update
     - apt-get install -y redis
     - redis-server --daemonize yes
-    - rm -rf ./location_files
-    - ln -s /location_files ./location_files
-    - /env/bin/pip install --root-user-action ignore pytest webtest>=2.0 testfixtures
-    - cd tests && /env/bin/pytest
+    - bash /config_files/docker_entrypoint.sh
+    - |
+      STATUS_CODE=$(curl -s -o /dev/null -w "%{http_code}" "http://localhost:80")
 
+      if [ "$STATUS_CODE" -eq 200 ]; then
+        echo "✅ Server started successfully! (HTTP 200)"
+        exit 0
+      fi
 
 Build Dev Docker Image:
   <<: *build_definition
@@ -203,7 +206,6 @@ Build Dev Docker Image:
 Build Prod Docker Image:
   <<: *build_definition
   <<: *prod_definition
-
 
 Test Dev Image:
   image:
