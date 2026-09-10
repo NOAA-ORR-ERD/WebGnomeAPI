@@ -191,15 +191,18 @@ Test Source:
     - docker
   script:
     - apt-get update
-    - apt-get install -y redis
+    - apt-get install -y redis wget
     - redis-server --daemonize yes
-    - bash /config_files/test_entrypoint.sh
+    - bash /config_files/test_entrypoint.sh &
     - |
-      STATUS_CODE=$(curl -s -o /dev/null -w "%{http_code}" "http://localhost:80")
-
-      if [ "$STATUS_CODE" -eq 200 ]; then
-        echo "✅ Server started successfully! (HTTP 200)"
+      # Use wget to poll the server. It will retry on connection refused.
+      # We give it 30 seconds to succeed.
+      if wget --quiet --spider --tries=30 --retry-connrefused -T 1 "http://localhost:80"; then
+        echo "✅ Server started successfully!"
         exit 0
+      else
+        echo "❌ Server failed to start."
+        exit 1
       fi
 
 Build Dev Docker Image:
