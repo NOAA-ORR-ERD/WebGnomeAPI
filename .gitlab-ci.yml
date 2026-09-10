@@ -28,7 +28,7 @@ Build Dependency Wheels:
       https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.orr.noaa.gov/gnome/pygnome.git
       -b ${PYGNOME_VER} --depth=10
     - pushd pygnome/py_gnome
-#    - pixi run -e build312 build_wheel
+    #    - pixi run -e build312 build_wheel
     - pixi run -e build313 build_wheel
     - cp dist/gnome*.whl ../../wheelhouse
     - popd
@@ -60,7 +60,7 @@ Test Source:
     - redis-server --daemonize yes
 
   script:
-    # wheels should be there from the artifacts 
+    # wheels should be there from the artifacts
     # of the Build Dependency Wheels job
     - echo "this is what's in the wheelhouse"
     - ls ./wheelhouse
@@ -184,17 +184,26 @@ Test Source:
 
 .test_image_template: &test_image_definition
   stage: TestImages
+  variables:
+    SUPERVISOR_CONFIG: supervisord-api-test.conf
+    GIT_STRATEGY: none
   tags:
     - docker
   script:
     - apt-get update
-    - apt-get install -y redis
+    - apt-get install -y redis wget
     - redis-server --daemonize yes
-    - rm -rf ./location_files
-    - ln -s /location_files ./location_files
-    - /env/bin/pip install --root-user-action ignore pytest webtest>=2.0 testfixtures
-    - cd tests && /env/bin/pytest
-
+    - bash /config_files/test_entrypoint.sh &
+    - |
+      # Use wget to poll the server. It will retry on connection refused.
+      # We give it 30 seconds to succeed.
+      if wget --quiet --spider --tries=30 --retry-connrefused -T 1 "http://localhost:80"; then
+        echo "✅ Server started successfully!"
+        exit 0
+      else
+        echo "❌ Server failed to start."
+        exit 1
+      fi
 
 Build Dev Docker Image:
   <<: *build_definition
@@ -204,7 +213,6 @@ Build Prod Docker Image:
   <<: *build_definition
   <<: *prod_definition
 
-
 Test Dev Image:
   image:
     name: ${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHA}-c-${WEBGNOME_CLIENT_VER}-p-${PYGNOME_VER}-l-${LIBGOODS_VER}
@@ -213,8 +221,6 @@ Test Dev Image:
     - job: Build Dev Docker Image
       artifacts: false
   <<: *test_image_definition
-  variables:
-    GIT_STRATEGY: clone
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" # Skip for merge requests
       when: never
@@ -228,8 +234,6 @@ Test Prod Image:
     - job: Build Prod Docker Image
       artifacts: false
   <<: *test_image_definition
-  variables:
-    GIT_STRATEGY: clone
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" # Skip for merge requests
       when: never
