@@ -193,7 +193,7 @@ Test Source:
     - apt-get update
     - apt-get install -y redis
     - redis-server --daemonize yes
-    - bash /config_files/docker_entrypoint.sh
+    - bash /config_files/test_entrypoint.sh
     - |
       STATUS_CODE=$(curl -s -o /dev/null -w "%{http_code}" "http://localhost:80")
 
