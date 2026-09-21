@@ -376,7 +376,7 @@ def validate_new_filename(name):
         (Note: Here, we do not validate that the new path is valid on the
                filesystem, simply that the path has a valid syntactic form.)
     '''
-    if name.find('..') > 0:
+    if name.find('..') >= 0:
         return False
 
     return True
