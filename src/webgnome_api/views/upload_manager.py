@@ -4,6 +4,7 @@ Views for the model load/save operations.
 import os
 import errno
 import logging
+from pathlib import Path
 import urllib.parse
 import ujson
 
@@ -372,11 +373,14 @@ def validate_new_filename(name):
         - 'folder1/folder2/filename': Good
         - '/folder1/folder2/filename': Good
         - '../../filename': Bad
+        - 'filename/../another_name: Bad
 
         (Note: Here, we do not validate that the new path is valid on the
                filesystem, simply that the path has a valid syntactic form.)
     '''
     if name.find('..') >= 0:
+        return False
+    if Path(name).is_absolute():
         return False
 
     return True
