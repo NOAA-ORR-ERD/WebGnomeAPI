@@ -73,9 +73,37 @@ def get_map(request):
 
         if route == 'geojson':
             return get_geojson(request, implemented_types)
+        
+        if route == 'shift360':
+            return get_shift360(request, implemented_types)
     else:
         return get_object(request, implemented_types)
 
+def get_shift360(request, implemented_types):
+    '''
+    Returns a Gnome Map object shifted by 360 degrees in JSON. This function
+    expects the map object to be a MapFromBNA
+    '''
+    log_prefix = 'req({0}): get_shift360():'.format(id(request))
+    # Get the current map object in JSON format
+    obj_json = get_object(request, implemented_types)
+    # Get the actual python map object
+    obj = get_session_object(obj_id_from_req_payload(obj_json), request)
+    
+    # Use the request body to create a new map. It's done this way because
+    # it's required to use the infrastructure in create_object()
+    request.body = ujson.dumps({'obj_type': 'gnome.maps.map.MapFromBNA',
+                                'filename': obj.filename,
+                                'refloat_halflife': obj.refloat_halflife,
+                                'name': obj.name,
+                                'shift_lons': 360
+                                }).encode('utf-8')
+
+    new_map_obj = create_map(request)
+    resp = Response(ujson.dumps(new_map_obj))
+
+    log.info('<<{}'.format(log_prefix))
+    return cors_response(request, resp)
 
 @map_api.post()
 def create_map_view(request):

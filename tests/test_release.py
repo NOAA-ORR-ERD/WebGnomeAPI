@@ -6,6 +6,8 @@ import webtest
 
 from .base import FunctionalTestBase
 
+# importing this breaks these tests.
+# import webgnome_api.views.upload_manager
 
 class ReleaseTests(FunctionalTestBase):
     '''
