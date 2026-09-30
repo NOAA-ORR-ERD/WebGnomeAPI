@@ -57,7 +57,7 @@ def get_location(request):
     slug = obj_id_from_url(request)
     if slug:
         matching = [(i, c) for i, c in enumerate(location_content)
-                    if slugify.slugify_url(c['name']) == slug]
+                    if slugify.slugify(c['name'], stopwords=['a', 'an', 'the']) == slug]
         if matching:
             session_lock = acquire_session_lock(request)
             log.info('  session lock acquired (sess:{}, thr_id: {})'
@@ -81,7 +81,7 @@ def get_location(request):
     else:
         features = [Feature(geometry=Point(c['geometry']['coordinates']),
                             properties={'title': c['name'],
-                                        'slug': slugify.slugify_url(c['name']),
+                                        'slug': slugify.slugify(c['name'], stopwords=['a', 'an', 'the']),
                                         'content': c['steps']
                                         }
                             )

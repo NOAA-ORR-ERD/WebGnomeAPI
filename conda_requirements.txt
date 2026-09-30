@@ -24,7 +24,7 @@ setuptools-scm
 
 numpy
 regex
-awesome-slugify
+python-slugify
 pyramid>=2,<3
 paste
 pastedeploy>=2.0
