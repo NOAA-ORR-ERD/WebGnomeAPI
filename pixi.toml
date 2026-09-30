@@ -39,7 +39,7 @@ pip = '*'
 
 # we need this until we have conda packages for pygnome
 [feature.pygnome.dependencies]
-awesome-slugify = "*"
+python-slugify = "*"
 colander = "<2"
 progressbar = "*"
 psutil = "*"
