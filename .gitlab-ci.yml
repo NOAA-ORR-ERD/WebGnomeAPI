@@ -99,6 +99,7 @@ Test Source:
         --build-arg BUILD_KEY=${BUILD_KEY} \
         --build-arg OAUTH_TOKEN="${OAUTH_TOKEN}" \
         --target ${TARGET_ENV} \
+        --pull \
         --no-cache \
         -f dockerfile.mono \
         -t "${IMAGE_NAME}" .
