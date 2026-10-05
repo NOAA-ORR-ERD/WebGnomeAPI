@@ -4,11 +4,14 @@ The base URI + versions service for our server.
 import importlib.metadata
 from pathlib import Path
 import subprocess
+import ujson
 
+from gnome.outputters import json
 from pyramid.response import Response
 from webgnome_api.common.views import (get_object,
                                        create_object,
                                        update_object,
+                                       cors_response,
                                        cors_policy)
 
 from cornice import Service
@@ -26,11 +29,14 @@ def get_appearance(request):
     import webgnome_api
     import gridded
 
-    return {
+    body = {
         'pygnome_version': gnome.__version__,
         'api_version': webgnome_api.__version__,
         'gridded_version': gridded.__version__,
     }
+    response = Response(content_type='application/json', body=ujson.dumps(body), charset='utf-8')
+    
+    return cors_response(request, response)
     
 @hello.get()
 def get_package_info_response(request):
