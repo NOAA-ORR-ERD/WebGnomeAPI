@@ -176,7 +176,7 @@ Test Source:
     PYGNOME_VER: v1.1.25
     LIBGOODS_VER: v2.2.5
     WEBGNOME_API_VER: $CI_COMMIT_TAG
-    WEBGNOME_CLIENT_VER: v1.1.7
+    WEBGNOME_CLIENT_VER: v1.1.8
     IMAGE_NAME: ${CI_REGISTRY_IMAGE}:${CI_COMMIT_TAG}-c-${WEBGNOME_CLIENT_VER}-p-${PYGNOME_VER}-l-${LIBGOODS_VER}
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" # Skip for merge requests
@@ -229,7 +229,7 @@ Test Dev Image:
 
 Test Prod Image:
   image:
-    name: ${CI_REGISTRY_IMAGE}:${CI_COMMIT_TAG}-c-v1.1.7-p-v1.1.25-l-v2.2.5
+    name: ${CI_REGISTRY_IMAGE}:${CI_COMMIT_TAG}-c-v1.1.8-p-v1.1.25-l-v2.2.5
     entrypoint: ['']
   needs:
     - job: Build Prod Docker Image
