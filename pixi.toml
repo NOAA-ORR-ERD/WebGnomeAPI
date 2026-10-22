@@ -166,7 +166,7 @@ redis = {features = ["redis"]}
 # I can't figure out how to do this automatically, but this should work if you call it.
 redis = { cmd = """redis-server --daemonize yes """, default-environment = "redis" }
 
-build_wheel = { cmd = "python -m build --skip-dependency-check ./", default-environment = "build"}
+build_wheel = { cmd = "python -m build --skip-dependency-check ./", default-environment = "default"}
 
 install = { cmd = "pip install --root-user-action=ignore --force-reinstall --no-index --find-links=./dist/  webgnome_api", depends-on = ["build_wheel"]}
 
