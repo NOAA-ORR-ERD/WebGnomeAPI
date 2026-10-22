@@ -45,7 +45,6 @@ COPY config_files/crontab /etc/cron.d/aws-mirror-matrix
 COPY scripts /scripts
 RUN mkdir -p /webgnomeclient/doc/
 COPY --from=registry.orr.noaa.gov/gnome/pygnome/docs /usr/share/nginx/html /webgnomeclient/doc/pygnome
-COPY --from=0 /py_gnome_testdata /webgnomeclient/py_gnome_testdata/
 
 RUN mkdir /webgnomeclient/goods
 COPY ./goods.html /webgnomeclient/goods/index.html
