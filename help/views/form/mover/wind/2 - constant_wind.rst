@@ -1,8 +1,11 @@
 .. keywords
-   constant, wind, direction, speed, bullseye, bull\'s-eye, bulls-eye, target, rayleigh distribution, point
+   constant, wind, direction, speed, point
+
+.. title:: Constant Wind
 
 Constant Wind
 ^^^^^^^^^^^^^
+
 A **Constant Wind** will be the same for the entire model run regardless of the **Date & Time** entered.
 However, its a good idea for this to match up with the model start time in case you want to add some
 time variability later.

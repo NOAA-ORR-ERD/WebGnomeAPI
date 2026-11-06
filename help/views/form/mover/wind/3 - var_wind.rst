@@ -1,8 +1,11 @@
 .. keywords
    variable, wind, speed, direction, uncertainty, bull's-eye, target
 
+.. title:: Variable Wind
+
 Variable Wind
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^
+
 A **Variable Wind** allows you to enter a series of wind information.
 
 The **Inc. (hrs)** option specifies how often you\'d like to enter the wind time-series data. Six-hour increments are set by default.

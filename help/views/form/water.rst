@@ -1,6 +1,7 @@
 .. keywords
    water, salinity, temperature, density, sediment, wave height, fetch
-
+   
+.. title:: Water Properties
 
 Both **Temperature** and **Salinity** are needed to determine the density of seawater. Density is a major factor in determining whether an oil will float or sink.  
 

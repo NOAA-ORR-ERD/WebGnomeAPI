@@ -1,7 +1,7 @@
 .. keywords
    spill, NESDIS, spatial release
-   
 
+.. title:: Initializing a Spatial Release
 
 **Shapefile format**
 
@@ -9,7 +9,7 @@ Valid files to upload are in a zipped shapefile (ESRI) format containing polygon
 particles proportionally amongst the polygons (this can be customized
 once the file is loaded).
 
-NOAA Office of Satellite and Product Operations Marine Pollution 
+NOAA Office of Satellite and Product Operations Marine Pollution
 Surveillance Reports can be downloaded from |MPSR|.
 
 .. |MPSR| raw:: html

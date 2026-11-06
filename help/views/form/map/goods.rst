@@ -1,7 +1,9 @@
 .. keywords
    map, bna, coastline, shoreline
+
+.. title:: Custom Map Generator
    
-This feature is under active development. At present it retrieves data from the |GSHHS|. Other shoreline 
+Shoreline data can be retrieved from the |GSHHS| or the NOS National Shoreline for the continental U.S. Other shoreline 
 databases may be added in the near future.
 
 To select a region, click on the map and drag to draw a rectangle. Zoom in and out using a mouse scroll wheel or by right-clicking and dragging. Once drawn, the rectangle can not be edited -- however, it can be redrawn as needed to refine the region of interest. The rectangle will also be used to define the "Map Bounds" in the model scenario. 

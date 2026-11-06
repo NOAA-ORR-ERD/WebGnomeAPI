@@ -1,5 +1,7 @@
 .. keywords
    horizontal diffusion, diffusion, mixing, horizontal, eddy diffusivity
+
+.. title:: Horizontal Diffusion
    
 Random spreading, i.e. diffusion, is included by a simple random walk with a square unit probability. 
 The random walk is based on the **Diffusion Coefficient** which represents the horizontal 

@@ -1,7 +1,7 @@
 .. keywords
    skim, efficiency, recovery, response
 
-
+.. title:: Specifying Skimming Operations
 
 The Skim Response tool is a way to keep track oil that is removed from the ocean's surface through the use of mechanical skimmers.
 

@@ -1,39 +1,35 @@
 """
 Views for help documentation
 """
-from os import walk
-from os.path import sep, join, isfile, isdir
-
-from datetime import datetime, timezone
-import time
-import logging
-
-import urllib.parse
 import base64
-
-from email.mime.text import MIMEText
-from email.mime.multipart import MIMEMultipart
-from email.mime.base import MIMEBase
+import logging
+import time
+import urllib.parse
+from datetime import datetime, timezone
 from email import encoders
+from email.mime.base import MIMEBase
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
+from os import walk
+from os.path import isdir, isfile, join, sep
 
-import ujson
 import redis
-
-from docutils.core import publish_parts
-
+import ujson
 from cornice import Service
-from pyramid.httpexceptions import (HTTPError,
-                                    HTTPNotFound,
-                                    HTTPBadRequest,
-                                    HTTPUnauthorized)
-
+from docutils.core import publish_parts
+from google.auth.exceptions import ClientCertError, GoogleAuthError
 from google.auth.transport.requests import Request
-from google.auth.exceptions import GoogleAuthError, ClientCertError
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
+from pyramid.httpexceptions import (
+    HTTPBadRequest,
+    HTTPError,
+    HTTPNotFound,
+    HTTPUnauthorized,
+)
 
-from webgnome_api.common.views import cors_exception, cors_policy
 from webgnome_api.common.indexing import iter_keywords
+from webgnome_api.common.views import cors_exception, cors_policy
 
 log = logging.getLogger(__name__)
 
@@ -78,7 +74,6 @@ def get_help(request):
         aggregate = []
         for path, _dirnames, filenames in walk(requested_file):
             filenames.sort()
-
             # exclude location file user guides
             if path.count(join('model', 'locations')) == 0:
                 for fname in filenames:
@@ -92,10 +87,16 @@ def get_help(request):
                     html = parts['html_body']
                     keywords = iter_keywords(parts_whole['whole'])
 
+                    try:
+                        title = parts_whole['whole'].splitlines()[0].split('title="')[1].split('"')[0]
+                    except IndexError:
+                        title = ""
+
                     aggregate.append({'path': join(path,
                                                    fname.replace('.rst', '')),
                                       'html': html,
-                                      'keywords': keywords})
+                                      'keywords': keywords,
+                                      'title': title})
 
         return aggregate
     else:

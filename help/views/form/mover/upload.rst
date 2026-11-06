@@ -1,20 +1,12 @@
 .. keywords
    currents, movers, roms, fvcom, cats, hyrodynamic model
 
+.. title:: Uploading Currents Files
+
 **NetCDF format**
 
-For currents and winds in NetCDF format, at present, only specific output formats are supported (eventually any CF-compliant file with the necessary variables should be compatible). Typical output from ocean models like ROMS or any UGRID/SGRID compliant format should be supported. 
+For currents and winds in NetCDF format, at present, only specific output formats are supported (eventually any CF-compliant file with the necessary variables should be compatible). Typical output from ocean models like ROMS or any UGRID/SGRID compliant format should be supported.
 
-NetCDF model output is typically output in Greenwich Mean Time (GMT). The option to **Adjust time in file** allows the data to be shifted to work in a different time zone (for example, if you want to input the spill time and other inputs using a local time zone). For time zones in the US, the shift in hours is:
-
-* Hawaii Standard Time -10
-* Alaska Standard/Daylight Time -9/-8
-* Pacific Standard/Daylight Time -8/-7
-* Mountain Standard/Daylight Time -7/-6
-* Central Standard/Daylight Time -6/-5
-* Eastern Standard/Daylight Time -5/-4
-
-Note, these are all negative numbers as they are behind (or earlier than) the GMT time zone.
 
 **CATS format**
 
@@ -31,6 +23,4 @@ For more information on supported NetCDF or ASCII formats, see the |file_formats
 
    <a href="https://gnome.orr.noaa.gov/doc/pygnome/file_formats/index.html" target="_blank">GNOME supported file formats document</a>
 
-.. |goods_link| raw:: html
 
-   <a href="https://gnome.orr.noaa.gov/goods" target="_blank">the GNOME Data Server (GOODS)</a>

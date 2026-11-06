@@ -1,6 +1,8 @@
 .. keywords
    nws, forecast, winds, variable, point
 
+.. title:: Wind from NOAA Buoy
+
 National Data Buoy Center
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 

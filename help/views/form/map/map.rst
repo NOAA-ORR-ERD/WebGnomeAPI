@@ -1,6 +1,8 @@
 .. keywords
-   map, bna, coastline, shoreline
-   
+   map, bna, coastline, shoreline, refloat, beaching
+
+.. title:: Map Settings
+
 The **Name** of the map is automatically specified from the uploaded file name. This can be edited to a more meaningful name if desired.
 
 The **Refloat Half-life** parameter, along with the other environmental data, allows refloating of oil after it

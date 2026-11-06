@@ -1,8 +1,10 @@
 .. keywords
    wind, nws, constant wind, variable wind, point
 
+.. title:: Wind
+
 Wind
-^^^^^
+^^^^
 
 Winds will be used both to move particles (based on windage parameter) and for oil weathering calculations if desired. Note, that if multiple winds are created or loaded (including both Point Winds and/or Gridded winds) the **first** one that was added to the model will be used for weathering calculations. The on/off checkbox applies ONLY to transport.
 

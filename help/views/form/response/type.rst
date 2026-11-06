@@ -1,11 +1,11 @@
 .. keywords
    response, in-situ burn, disperse, skim
 
-Response Type
-^^^^^^^^^^^^^
+Response Types
+^^^^^^^^^^^^^^
 
-There are three response types that can be selected: In-Situ Burning, Chemical Dispersants, and Mechanical Recovery. 
-For details on model algorithms for the different response types, see the WebGNOME User Manual 
+There are three response types that can be selected: In-Situ Burning, Chemical Dispersants, and Mechanical Recovery.
+For details on model algorithms for the different response types, see the WebGNOME User Manual
 or the specific helps accessible from the individual response options forms (once you make a selection).
 
 * *Mechanical recovery* is a way to remove oil from the surface of the water typically using boom and an oil skimmer. Skimming removes both oil and water and can only be used in relatively calm or low wave conditions.

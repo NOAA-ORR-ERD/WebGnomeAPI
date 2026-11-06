@@ -1,6 +1,8 @@
 .. keywords
    spill, location, point spill, line spill, map
 
+.. title:: Setting a Spill on a Map
+
 **Map Controls**
 
 * **Zoom** in or out by using a mouse scroll wheel or by dragging the mouse with the right button pressed.

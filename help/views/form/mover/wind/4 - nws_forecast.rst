@@ -1,8 +1,10 @@
 .. keywords
    nws, forecast, winds, variable, point
 
+.. title:: Wind from NWS Forecast
+
 NWS Forecast
-^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^
 
 This automatically creates a **Variable Wind** time series by populating it with data from the latest NOAA
 National Weather Service marine point forecast. The blue lines on the embedded map show the offshore extent

@@ -1,7 +1,9 @@
 .. keywords
    subset, model, goods, ofs
 
-The form to the right of the map has options for selecting the download parameters for the model output including the time range, time zone,  and the bounding box for the region of interest. 
+.. title:: Settings for Downloading Currents
+
+The form to the right of the map has options for selecting the download parameters for the model output including the time range, time zone, and the bounding box for the region of interest.
 
 **Time options**
 

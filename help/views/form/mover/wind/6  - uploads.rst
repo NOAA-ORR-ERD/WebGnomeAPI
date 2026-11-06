@@ -1,8 +1,10 @@
 .. keywords
    nws, forecast, winds, variable, point
 
+.. title:: Upload a wind file
+
 Uploads
-^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^
 
 The text file format for time series of point winds can be found in the PyGNOME help documentation on |file_formats_link|. 
 

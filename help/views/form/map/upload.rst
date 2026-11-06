@@ -1,5 +1,7 @@
 .. keywords
    map, bna, coastline, shoreline
+
+.. title:: Upload a Map
    
 The text file format (BNA) for shoreline data can be found in the |file_formats_link|. 
 

@@ -1,6 +1,8 @@
 .. keywords
    start, duration, incident, setttings, uncertainty
 
+.. title:: Model Settings
+
 Setup some basic information for your scenario.
 
 * Choose a meaningful **Incident Name** or use the default.
