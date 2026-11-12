@@ -285,7 +285,8 @@ model_id=GFS
         """
         model_id = 'CBOFS'
         req_params = {
-                'model_id': model_id
+                'model_id': model_id,
+                'init': False
                 }
         resp = self.testapp.get('/goods/list_models',
                                 req_params)
