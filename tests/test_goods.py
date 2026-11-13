@@ -278,6 +278,7 @@ model_id=GFS
         for model in resp:
             assert all_expected_keys.issubset(model.keys())
 
+    @pytest.mark.skip("Not dependable due to access of external resource")
     def test_list_models_one_model(self):
         """
         list_models is overloaded to return just one model
