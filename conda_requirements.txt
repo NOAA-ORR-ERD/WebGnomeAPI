@@ -14,9 +14,9 @@
 
 # this is intended to be installed with py_gnome
 #  -- python version should already be pinned
-python>=3.9,<3.14
+python>=3.12,<3.15
 pip
-setuptools<81  # need old version for Pyramid and pkg_resources
+setuptools<82  # need old version for Pyramid and pkg_resources
 setuptools-scm
 
 # numpy is not strictly needed by the API, but is by gnome, etc,

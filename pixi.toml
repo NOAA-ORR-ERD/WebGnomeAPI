@@ -14,7 +14,7 @@ no-build-isolation = true
 # this is what is needed to run webgnome API
 [dependencies] # these are what webgnomeapi needs itself.
 python="3.13.*" # pinned to one version for deployment
-setuptools = "<81"  #  need old version for Pyramid and pkg_resources
+setuptools = "<82"  #  need old version for Pyramid and pkg_resources
 pyramid = ">=2,<3"
 paste = "*"
 pastedeploy = ">=2.0"
